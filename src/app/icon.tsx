@@ -17,14 +17,14 @@ export default function Icon() {
             <div
                 style={{
                     fontSize: 24,
-                    background: "#060914",
+                    background: "#040906",
                     width: "100%",
                     height: "100%",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     borderRadius: "20%",
-                    border: "1px solid #c9a84c",
+                    border: "1px solid #059669",
                 }}
             >
                 {/* Simple geometric Gem representation */}
@@ -32,9 +32,9 @@ export default function Icon() {
                     style={{
                         width: "16px",
                         height: "16px",
-                        background: "linear-gradient(135deg, #ffd700, #c9a84c)",
+                        background: "linear-gradient(135deg, #10b981, #059669)",
                         transform: "rotate(45deg)",
-                        boxShadow: "0 0 10px rgba(201,168,76,0.5)",
+                        boxShadow: "0 0 10px rgba(5, 150, 105,0.5)",
                     }}
                 />
             </div>

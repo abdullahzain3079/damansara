@@ -11,63 +11,63 @@ import {
 /* ── Levels data ─────────────────────────────────────── */
 const levels = [
   {
-    id: "L67",
-    level: "Level 67",
-    headline: "118-Metre Infinity Pool",
-    tagline: "Highest Rooftop Pool in KL City Centre",
+    id: "AQUA",
+    level: "Aquatic Oasis",
+    headline: "Resort-Style Pools",
+    tagline: "Dive into Tranquility",
     description:
-      "67 storeys above Kuala Lumpur — plunge into the longest rooftop infinity pool in the city. At 118 metres, this sky-high oasis offers breathtaking 360° panoramic views of the KL skyline, surrounded by a sun deck, sky lounge, and private Jacuzzi.",
+      "Experience a collection of pristine aquatic facilities designed for relaxation and vitality. Featuring a Lap Pool for fitness, a Children's Pool for family fun, a Heated Lap Pool for evening swims, and a soothing Jacuzzi under the stars.",
     image: "/page_9_img_1.jpeg",
     bgImage: "/page_9_img_1.jpeg",
-    stat: "118m",
-    statLabel: "Pool Length",
+    stat: "4",
+    statLabel: "Aquatic Zones",
     accent: "#06b6d4",
-    features: ["118m Infinity Pool", "Sky Lounge & Bar", "Private Jacuzzi", "Sun Deck Cabanas", "Panoramic KL Views", "Poolside Dining"],
+    features: ["Lap Pool", "Children's Pool", "Heated Lap Pool", "Jacuzzi", "Sun Deck Cabanas", "Poolside Lounge"],
     icon: Waves,
   },
   {
-    id: "L66",
-    level: "Level 66",
-    headline: "Sky Facilities Deck",
-    tagline: "Entertainment Above the Clouds",
+    id: "WELL",
+    level: "Fitness & Wellness",
+    headline: "Holistic Health Centre",
+    tagline: "Rejuvenate Mind and Body",
     description:
-      "A curated sky-high sanctuary blending modern sophistication with peaceful retreat. BBQ terraces, private dining, an entertainment lounge — making Level 66 the ultimate destination for gatherings above Kuala Lumpur.",
+      "A comprehensive wellness sanctuary equipped for your daily health rituals. Elevate your routine in our state-of-the-art Gym and Yoga Room, then unwind in the Sauna or Steam Room, or take a peaceful stroll along the Wellness Trail.",
     image: "/page_10_img_2.jpeg",
     bgImage: "/page_10_img_2.jpeg",
-    stat: "Level 66",
-    statLabel: "Sky Deck",
-    accent: "#f59e0b",
-    features: ["Sky Terrace", "BBQ & Dining", "Entertainment Lounge", "Outdoor Cinema", "Private Function Rooms", "Alfresco Seating"],
-    icon: Flame,
-  },
-  {
-    id: "L63A",
-    level: "Level 63A",
-    headline: "Sky Wellness Centre",
-    tagline: "Largest Sky Gym in KL City Centre",
-    description:
-      "15,000 sq.ft. of world-class wellness facilities — the highest and most expansive Sky Wellness floor in Kuala Lumpur. World-class gym equipment, yoga studios, sauna & steam rooms, and outdoor fitness decks.",
-    image: "/page_11_img_1.jpeg",
-    bgImage: "/page_12_img_1.jpeg",
-    stat: "15,000",
-    statLabel: "sq.ft. Wellness",
+    stat: "5+",
+    statLabel: "Wellness Spaces",
     accent: "#10b981",
-    features: ["Indoor Sky Gym", "Outdoor Fitness Deck", "Yoga & Pilates Studio", "Sauna & Steam Room", "Sports Lounge", "Meditation Garden"],
+    features: ["Fully-Equipped Gym", "Yoga Room", "Sauna & Steam Room", "Wellness Trail", "Meditation Zones", "Fitness Deck"],
     icon: Dumbbell,
   },
   {
-    id: "L12",
-    level: "Level 12",
-    headline: "Courtyard Garden",
-    tagline: "A Community at the Heart of It All",
+    id: "REC",
+    level: "Recreation Hub",
+    headline: "Curated Entertainment",
+    tagline: "Gather, Play, and Celebrate",
     description:
-      "A lushly landscaped 30,000 sq.ft. garden paradise at 12 storeys above street level — featuring a serene walk trail, kids playground, yoga deck, BBQ deck, multi-purpose hall, karaoke, pool table, and a club lounge.",
+      "Exclusive indoor spaces tailored for leisure and social interactions. Whether hosting guests in the elegant Function and Pre-function Rooms, unwinding with a book in the Library, or enjoying the Game Room, every moment is elevated.",
+    image: "/page_11_img_1.jpeg",
+    bgImage: "/page_12_img_1.jpeg",
+    stat: "Elite",
+    statLabel: "Social Lounges",
+    accent: "#f59e0b",
+    features: ["Function Room", "Pre-function Room", "Library Gallery", "Game Room", "Private Lounges", "Reading Nooks"],
+    icon: Gamepad2,
+  },
+  {
+    id: "EXT",
+    level: "Outdoor & Convenience",
+    headline: "Elevated Living",
+    tagline: "Seamless Daily Convenience",
+    description:
+      "Lush outdoor landscapes meet everyday practicality. Enjoy the sprawling Sky Terrace, Garden Lawn, Outdoor Lounge, and Grill Kitchen for alfresco dining. Seamless conveniences include a Day Care, Laundrette, and Prayer Room.",
     image: "/page_13_img_1.jpeg",
     bgImage: "/page_14_img_1.jpeg",
-    stat: "30K sqft",
-    statLabel: "Garden Level",
+    stat: "Seamless",
+    statLabel: "Lifestyle Integration",
     accent: "#84cc16",
-    features: ["Serene Trail & Garden", "Kids Playground", "BBQ Deck", "Multi-purpose Hall", "Club Lounge", "Karaoke & Games Room"],
+    features: ["Sky Terrace", "Garden Lawn & BBQ", "Grill Kitchen", "Day Care Center", "Laundrette", "Prayer Room"],
     icon: TreePine,
   },
 ];
@@ -100,7 +100,7 @@ export default function Facilities() {
   const selectLevel = (i: number) => { setActiveIdx(i); setPaused(true); setTimeout(() => setPaused(false), 10000); };
 
   return (
-    <section id="facilities" ref={sectionRef} className="relative min-h-screen overflow-hidden bg-[#060914]">
+    <section id="facilities" ref={sectionRef} className="relative min-h-screen overflow-hidden bg-black">
 
       {/* Full-bleed background per level */}
       {levels.map((l, i) => (
@@ -111,8 +111,8 @@ export default function Facilities() {
           transition={{ duration: 1.4, ease: "easeInOut" }}
         >
           <Image src={l.bgImage} alt={l.headline} fill sizes="100vw" priority={i === 0} className="object-cover kb-zoom-bg" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#060914]/96 via-[#0e0c14]/80 to-[#060914]/40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#060914]/90 via-transparent to-[#060914]/50" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/96 via-black/80 to-black/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/50" />
         </motion.div>
       ))}
 
@@ -122,23 +122,23 @@ export default function Facilities() {
         {/* Section heading */}
         <div className="mb-10">
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: -20, filter: "blur(10px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             viewport={{ once: true }}
-            className="section-badge mb-5"
+            className="text-[#34d399] font-sans text-[10px] uppercase tracking-[0.4em] font-semibold flex items-center gap-3 mb-5"
           >
-            <Star className="w-3 h-3" />
+            <Star className="w-3.5 h-3.5" />
             World-Class Lifestyle Amenities
           </motion.div>
           <motion.h2
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, filter: "blur(10px)", y: 20 }}
+            whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black text-white leading-tight"
+            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+            className="text-3xl sm:text-5xl md:text-6xl font-heading font-normal text-white leading-tight drop-shadow-lg"
           >
-            Sky-High <em style={{ fontStyle: "normal", WebkitTextFillColor: "transparent", background: "linear-gradient(135deg,#c9a84c,#ffd700)", WebkitBackgroundClip: "text", backgroundClip: "text" }}>Facilities</em>
-            <br />Like No Other
+            Sky-High <em className="italic font-light text-white/90">Facilities</em>
+            <br /><span className="platinum-gradient-text uppercase font-medium tracking-wide">Like No Other</span>
           </motion.h2>
           <motion.div
             initial={{ scaleX: 0 }}
@@ -150,134 +150,131 @@ export default function Facilities() {
           />
         </div>
 
-        {/* Level tabs */}
-        <div className="flex gap-1 mb-8 sm:mb-10 border-b border-white/10 overflow-x-auto scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0">
+        {/* Glassmorphic Level Navigation Bar */}
+        <div className="flex items-center gap-6 mb-8 lg:mb-12 border-b border-white/10 pb-4 overflow-x-auto scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0">
           {levels.map((l, i) => (
             <button
               key={l.id}
               onClick={() => selectLevel(i)}
-              className={`tab-pill ${i === activeIdx ? "active" : ""}`}
+              className={`relative pb-3 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-sans font-bold transition-all duration-300 whitespace-nowrap flex items-center gap-2 ${i === activeIdx ? "text-[#34d399] drop-shadow-[0_0_8px_rgba(52,211,153,0.5)]" : "text-white/40 hover:text-white/80"}`}
             >
-              <span className="mr-1.5 text-[10px]">{l.id}</span>
+              <l.icon className={`w-3.5 h-3.5 transition-colors duration-300 ${i === activeIdx ? "text-[#34d399]" : "text-white/30"}`} strokeWidth={i === activeIdx ? 2 : 1.5} />
+              <span className={`transition-opacity duration-300 ${i === activeIdx ? "opacity-100" : "opacity-0 hidden sm:inline-block sm:opacity-50"}`}>//</span>
               {l.headline.split(" ").slice(0, 2).join(" ")}
+              {i === activeIdx && (
+                <motion.div layoutId="fac-tab-glow" className="absolute bottom-[-1px] left-0 right-0 h-[2px] bg-[#34d399] shadow-[0_0_10px_rgba(52,211,153,0.8)]" />
+              )}
             </button>
           ))}
         </div>
 
-        {/* Main content area */}
-        <div className="flex-1 grid lg:grid-cols-5 gap-4 sm:gap-6 lg:gap-8 items-start">
+        {/* Main content area — Cinematic Framed Layout */}
+        <div className="flex-1 grid lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
 
-          {/* Left — details */}
-          <div className="lg:col-span-3">
+          {/* Left — Details Panel (Glassmorphic HUD) */}
+          <div className="lg:col-span-5 flex flex-col justify-center">
             <AnimatePresence mode="wait">
               <motion.div
                 key={active.id}
-                initial={{ opacity: 0, x: -40 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 40 }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0, x: -50, filter: "blur(10px)" }}
+                animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                exit={{ opacity: 0, x: 50, filter: "blur(10px)" }}
+                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                className="relative p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#050505]/90 to-black/80 border border-white/10 backdrop-blur-xl shadow-2xl overflow-hidden"
               >
+                {/* HUD Decoration Lines */}
+                <div className="absolute top-0 left-0 w-24 h-[1px] bg-gradient-to-r from-[#34d399]/80 to-transparent" />
+                <div className="absolute top-0 left-0 w-[1px] h-24 bg-gradient-to-b from-[#34d399]/80 to-transparent" />
+
                 {/* Level badge */}
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-4 text-[11px] uppercase tracking-widest font-bold"
-                  style={{ background: `${active.accent}18`, border: `1px solid ${active.accent}35`, color: active.accent }}>
-                  <active.icon className="w-3.5 h-3.5" />
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm mb-6 text-[9px] sm:text-[10px] uppercase tracking-[0.3em] font-sans font-bold border border-[#34d399]/40 text-[#34d399] bg-[#34d399]/10 shadow-[0_0_15px_rgba(52,211,153,0.15)]">
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#34d399] animate-pulse" />
                   {active.level}
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-heading font-black text-white mb-2">
+                <h3 className="text-4xl sm:text-5xl lg:text-5xl font-heading font-light text-white mb-2 leading-tight drop-shadow-md">
                   {active.headline}
                 </h3>
-                <div className="text-[#c9a84c]/80 text-sm mb-4 font-medium">{active.tagline}</div>
-                <p className="text-white/65 leading-relaxed mb-4 sm:mb-6 text-sm sm:text-[15px]">{active.description}</p>
+                <div className="text-[#34d399]/80 text-[11px] uppercase tracking-[0.2em] mb-6 font-sans font-semibold">{active.tagline}</div>
 
-                {/* Features grid */}
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-2.5 mb-4 sm:mb-6">
-                  {active.features.map((f) => (
+                <p className="text-white/60 leading-relaxed mb-8 text-sm sm:text-base font-light font-sans">
+                  {active.description}
+                </p>
+
+                {/* Features grid - Minimalist Text */}
+                <div className="grid grid-cols-2 gap-x-2 gap-y-4 mb-8">
+                  {active.features.map((f, i) => (
                     <motion.div
                       key={f}
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.4 }}
-                      className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-[#c9a84c]/30 hover:bg-[#c9a84c]/8 transition-all duration-300 group"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.4, delay: i * 0.05 }}
+                      className="flex items-center gap-2.5 group cursor-default"
                     >
-                      <CheckCircle className="w-3.5 h-3.5 text-[#c9a84c] flex-shrink-0" />
-                      <span className="text-xs text-white/75 group-hover:text-white/95 transition-colors font-medium">{f}</span>
+                      <div className="w-1.5 h-1.5 rounded-sm border border-[#34d399]/50 group-hover:bg-[#34d399] transition-all duration-300 transform group-hover:rotate-45" />
+                      <span className="text-[11px] font-sans text-white/50 group-hover:text-white/90 uppercase tracking-widest transition-colors">{f}</span>
                     </motion.div>
                   ))}
                 </div>
 
-                {/* Big stat */}
-                <div className="flex items-center gap-3 sm:gap-4 p-3 sm:p-5 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#c9a84c]/12 to-transparent border border-[#c9a84c]/20">
-                  <div>
-                    <div className="text-2xl sm:text-4xl font-heading font-black stat-number leading-none">{active.stat}</div>
-                    <div className="text-xs uppercase tracking-widest text-white/45 mt-1">{active.statLabel}</div>
-                  </div>
-                  <div className="ml-auto">
-                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center" style={{ background: `${active.accent}15`, border: `1px solid ${active.accent}30` }}>
-                      <active.icon className="w-7 h-7" style={{ color: active.accent }} />
+                {/* Big stat - Neon Box */}
+                <div className="flex items-center justify-between p-5 rounded-xl bg-black border border-white/5 relative group hover:border-[#34d399]/30 transition-colors duration-500 overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#34d399]/0 via-[#34d399]/5 to-[#34d399]/0 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+
+                  <div className="relative z-10 flex flex-col">
+                    <div className="text-[9px] font-sans uppercase tracking-[0.3em] text-[#34d399]/60 font-medium mb-1">{active.statLabel}</div>
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-4xl sm:text-5xl font-heading font-normal text-white drop-shadow-lg leading-none">{active.stat}</span>
                     </div>
+                  </div>
+
+                  <div className="relative z-10 w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:border-[#34d399]/50 group-hover:bg-[#34d399]/10 transition-all duration-500 transform group-hover:scale-110">
+                    <active.icon className="w-5 h-5 text-white/40 group-hover:text-[#34d399] transition-colors duration-500" strokeWidth={1.5} />
                   </div>
                 </div>
               </motion.div>
             </AnimatePresence>
           </div>
 
-          {/* Right — image + level nav */}
-          <div className="lg:col-span-2 flex flex-col gap-2 sm:gap-4 order-first lg:order-last">
-            {/* Main image */}
+          {/* Right — Cinematic Image Display */}
+          <div className="lg:col-span-7 relative flex items-center h-full min-h-[400px]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={`img-${active.id}`}
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 1.03 }}
-                transition={{ duration: 0.7 }}
-                className="relative aspect-[16/10] sm:aspect-[4/3] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 img-card-hover"
+                initial={{ opacity: 0, scale: 0.9, filter: "brightness(0.5) blur(20px)" }}
+                animate={{ opacity: 1, scale: 1, filter: "brightness(1) blur(0px)" }}
+                exit={{ opacity: 0, scale: 1.05, filter: "brightness(2) blur(10px)" }}
+                transition={{ duration: 1.2, ease: [0.25, 1, 0.35, 1] }}
+                className="absolute inset-0 rounded-2xl overflow-hidden border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] group"
               >
-                <Image src={active.image} alt={active.headline} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#060914]/70 via-transparent to-transparent" />
-                <div
-                  className="absolute top-4 left-4 text-xs uppercase tracking-widest font-bold px-3 py-1.5 rounded-full"
-                  style={{ background: `${active.accent}25`, border: `1px solid ${active.accent}40`, color: active.accent }}
-                >
-                  {active.level}
+                {/* HUD Corner Accents */}
+                <div className="absolute top-4 left-4 w-8 h-8 border-t border-l border-[#34d399]/50 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                <div className="absolute bottom-4 right-4 w-8 h-8 border-b border-r border-[#34d399]/50 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+
+                <Image src={active.image} alt={active.headline} fill sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover transition-transform duration-[3s] ease-out group-hover:scale-110 mix-blend-luminosity hover:mix-blend-normal" />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-transparent opacity-60" />
+
+                <div className="absolute bottom-6 left-6 z-20">
+                  <div className="text-[10px] font-sans uppercase tracking-[0.4em] font-bold text-[#34d399] bg-black/60 px-3 py-1.5 rounded-full border border-[#34d399]/30 backdrop-blur-md inline-block shadow-[0_0_10px_rgba(52,211,153,0.3)]">
+                    Zone // {active.id}
+                  </div>
                 </div>
               </motion.div>
             </AnimatePresence>
-
-            {/* Level cards grid */}
-            <div className="grid grid-cols-2 gap-2">
-              {levels.map((l, i) => (
-                <button
-                  key={l.id}
-                  onClick={() => selectLevel(i)}
-                  className={`relative overflow-hidden rounded-xl sm:rounded-2xl p-2 sm:p-3.5 text-left transition-all duration-400 border ${i === activeIdx
-                    ? "border-[#c9a84c]/45 bg-gradient-to-br from-[#c9a84c]/15 to-[#c9a84c]/5 shadow-[0_0_20px_rgba(201,168,76,0.1)]"
-                    : "border-white/8 bg-white/5 hover:border-white/20 hover:bg-white/8"}`}
-                >
-                  <div className="flex items-center gap-2 mb-1.5">
-                    <l.icon className={`w-4 h-4 ${i === activeIdx ? "text-[#c9a84c]" : "text-white/40"}`} />
-                    <span className={`text-[10px] uppercase tracking-wider font-bold ${i === activeIdx ? "text-[#c9a84c]" : "text-white/40"}`}>{l.id}</span>
-                  </div>
-                  <div className={`text-xs font-semibold leading-tight ${i === activeIdx ? "text-white" : "text-white/55"}`}>
-                    {l.headline.split(" ").slice(0, 3).join(" ")}
-                  </div>
-                  {/* Active indicator */}
-                  {i === activeIdx && (
-                    <motion.div layoutId="level-indicator" className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#c9a84c] to-[#ffd700]" />
-                  )}
-                </button>
-              ))}
-            </div>
           </div>
         </div>
 
-        {/* Image strip */}
-        <div className="mt-10 overflow-hidden">
-          <div className="flex gap-3" style={{ animation: "marquee 35s linear infinite", width: "max-content", willChange: "transform" }}>
+        {/* Image strip - Cyberpunk Border Style */}
+        <div className="mt-12 overflow-hidden border-t border-b border-white/5 bg-black/30 py-4 backdrop-blur-sm relative">
+          <div className="absolute top-0 left-0 bottom-0 w-16 bg-gradient-to-r from-black to-transparent z-10" />
+          <div className="absolute top-0 right-0 bottom-0 w-16 bg-gradient-to-l from-black to-transparent z-10" />
+          <div className="flex gap-4" style={{ animation: "marquee 40s linear infinite", width: "max-content", willChange: "transform" }}>
             {[...stripImages, ...stripImages].map((src, i) => (
-              <div key={i} className="relative w-20 h-14 sm:w-32 sm:h-20 rounded-lg sm:rounded-xl overflow-hidden flex-shrink-0 border border-white/10 img-card-hover">
-                <Image src={src} alt="" fill sizes="(max-width: 768px) 80px, 128px" className="object-cover" />
+              <div key={i} className="relative w-24 h-16 sm:w-40 sm:h-24 rounded-lg overflow-hidden flex-shrink-0 border border-white/10 group">
+                <div className="absolute inset-0 bg-[#34d399]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 mix-blend-overlay" />
+                <Image src={src} alt="" fill sizes="(max-width: 768px) 96px, 160px" className="object-cover transition-transform duration-[2s] group-hover:scale-110 grayscale group-hover:grayscale-0" />
               </div>
             ))}
           </div>
@@ -285,7 +282,7 @@ export default function Facilities() {
       </div>
 
       {/* Bottom gold line */}
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#c9a84c]/50 to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#34d399]/30 to-transparent" />
     </section>
   );
 }

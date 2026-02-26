@@ -10,7 +10,6 @@ const navLinks = [
   { label: "Location", href: "#location" },
   { label: "Units", href: "#units" },
   { label: "Facilities", href: "#facilities" },
-  { label: "360° Tour", href: "#virtual-tour" },
   { label: "Concierge", href: "#concierge" },
   { label: "Gallery", href: "#contact" },
 ];
@@ -62,93 +61,82 @@ export default function Navbar() {
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-0 left-0 right-0 z-[90] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${scrolled
-          ? "bg-[#0e0c14]/80 backdrop-blur-2xl border-b border-white/5 py-3 sm:py-4 shadow-2xl shadow-black/20"
-          : "bg-transparent py-4 sm:py-6"
-          }`}
+        transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        className={`fixed top-0 left-0 right-0 z-[90] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] pt-4 sm:pt-6`}
       >
-        <div className="max-w-[1920px] mx-auto px-4 sm:px-6 md:px-12 grid grid-cols-[auto_1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center h-14 sm:h-16 md:h-20">
-          {/* Logo (Left) */}
-          <div className="flex justify-start">
-            <Link href="#hero" className="flex items-center gap-4 group relative z-50">
-              <div className="relative w-11 h-11 flex items-center justify-center overflow-hidden">
-                <div className="absolute inset-0 border border-gold/30 rotate-45 transition-transform duration-700 group-hover:rotate-[225deg] group-hover:border-gold" />
-                <div className="absolute inset-0 border border-white/10 rotate-45 scale-90" />
-                <span className="text-gold font-heading font-bold text-xl relative z-10 transition-transform duration-500 group-hover:scale-110">P</span>
-              </div>
-              <div className="hidden sm:block">
-                <div className="text-base font-heading font-bold text-white tracking-[0.2em] group-hover:text-gold transition-colors duration-500">PAVILION</div>
-                <div className="text-[10px] uppercase tracking-[0.4em] text-white/50 group-hover:text-white/70 transition-colors duration-500">Square KL</div>
-              </div>
-            </Link>
-          </div>
-
-          {/* Desktop Links (Center) */}
-          <div className="hidden lg:flex justify-center">
-            <div className="flex items-center gap-1 bg-[#0e0c14]/30 rounded-full px-2 py-2 border border-white/10 backdrop-blur-md shadow-2xl shadow-black/20">
-              {navLinks.map((link, i) => {
-                const isActive = activeSection === link.href.replace("#", "");
-                const isHovered = hoveredIndex === i;
-
-                return (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setActiveSection(link.href.replace("#", ""))}
-                    onMouseEnter={() => setHoveredIndex(i)}
-                    onMouseLeave={() => setHoveredIndex(null)}
-                    className="relative px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] font-bold transition-colors duration-500"
-                  >
-                    {/* Floating Pill Background for Active/Hover State */}
-                    {isActive && (
-                      <motion.div
-                        layoutId="nav-pill"
-                        className="absolute inset-0 bg-gold rounded-full z-0 shadow-[0_0_20px_rgba(196,162,101,0.4)]"
-                        transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                      />
-                    )}
-                    {/* Subtle Hover Pill if not active */}
-                    {!isActive && isHovered && (
-                      <motion.div
-                        layoutId="nav-hover"
-                        className="absolute inset-0 bg-white/10 rounded-full z-0"
-                        transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                      />
-                    )}
-
-                    {/* Text Content */}
-                    <span className={`relative z-10 transition-colors duration-300 ${isActive ? "text-dark-bg font-extrabold" : "text-white/90"}`}>
-                      {link.label}
-                    </span>
-                  </a>
-                );
-              })}
+        <div className="max-w-[1920px] mx-auto px-4 sm:px-8">
+          <div className={`relative mx-auto rounded-full transition-all duration-700 flex items-center justify-between px-4 sm:px-8 h-16 sm:h-20 ${scrolled ? "bg-black/70 backdrop-blur-xl border border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.5)] w-full max-w-[1400px]" : "bg-transparent w-full"
+            }`}
+          >
+            {/* Logo (Left) */}
+            <div className="flex flex-1 justify-start">
+              <Link href="#hero" className="flex items-center gap-3 group relative z-50">
+                <div className="flex flex-col">
+                  <div className="text-sm sm:text-base font-sans font-bold tracking-[0.3em] text-white group-hover:text-[#34d399] transition-colors duration-500 flex items-center gap-2">
+                    PAVILION <span className="w-1.5 h-1.5 rounded-full bg-[#34d399] shadow-[0_0_10px_#34d399]" />
+                  </div>
+                  <div className="text-[8px] sm:text-[9px] uppercase tracking-[0.5em] text-white/40 group-hover:text-white/70 transition-colors duration-500 font-sans mt-0.5">
+                    Damansara Heights
+                  </div>
+                </div>
+              </Link>
             </div>
-          </div>
 
-          {/* CTA + Mobile Toggle (Right) */}
-          <div className="flex justify-end items-center gap-4">
-            <a
-              href="https://wa.link/9ckvr8"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden md:inline-flex relative group overflow-hidden rounded-full shadow-[0_4px_15px_rgba(196,162,101,0.3)] transition-all duration-300 hover:shadow-[0_6px_20px_rgba(196,162,101,0.5)] hover:-translate-y-0.5"
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-[#c9a84c] via-[#ffd700] to-[#c9a84c] bg-[length:200%_auto] animate-shine" />
-              <div className="relative px-8 py-4 sm:px-10 sm:py-4.5 flex items-center gap-3 text-dark-bg transition-colors duration-300 text-[11px] uppercase tracking-[0.2em] font-bold">
-                <Phone className="w-3.5 h-3.5 fill-dark-bg" />
-                <span>Book Viewing</span>
+            {/* Desktop Links (Center) */}
+            <div className="hidden lg:flex justify-center shrink-0 px-4">
+              <div className="flex items-center gap-1 xl:gap-2 px-2 bg-white/5 backdrop-blur-md rounded-full border border-white/10 p-1">
+                {navLinks.map((link) => {
+                  const isActive = activeSection === link.href.replace("#", "");
+
+                  return (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setActiveSection(link.href.replace("#", ""))}
+                      className={`relative px-4 xl:px-5 py-2.5 text-[9px] xl:text-[10px] font-sans uppercase tracking-[0.2em] font-semibold transition-colors duration-500 rounded-full overflow-hidden group whitespace-nowrap ${isActive ? "text-black" : "text-white/60 hover:text-white"
+                        }`}
+                    >
+                      <span className="relative z-10">{link.label}</span>
+                      {isActive && (
+                        <motion.div
+                          layoutId="nav-pill"
+                          className="absolute inset-0 bg-[#34d399] rounded-full z-0"
+                          transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                        />
+                      )}
+                      {!isActive && (
+                        <div className="absolute inset-0 bg-white/10 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0" />
+                      )}
+                    </a>
+                  );
+                })}
               </div>
-            </a>
+            </div>
 
-            <button
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden w-12 h-12 flex items-center justify-center text-[#c9a84c] border border-[#c9a84c]/40 rounded-full hover:bg-white/5 transition-all shadow-[0_0_20px_rgba(201,168,76,0.4)] bg-[#0e0c12]/80 backdrop-blur-md"
-              aria-label="Toggle menu"
-            >
-              {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6 drop-shadow-[0_0_8px_rgba(201,168,76,1)]" />}
-            </button>
+            {/* CTA + Mobile Toggle (Right) */}
+            <div className="flex flex-1 justify-end items-center gap-4">
+              <a
+                href="https://api.whatsapp.com/send?phone=601115223700&text=Hi%2C+I+am+interested+in+Pavilion+Damansara+Heights"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden md:inline-flex relative items-center justify-center px-6 py-2.5 group transition-all duration-500 overflow-hidden backdrop-blur-md rounded-full bg-white/5 border border-[#34d399]/40 shadow-[0_0_20px_rgba(52,211,153,0.1)] hover:bg-[#34d399] hover:border-[#34d399] hover:shadow-[0_0_40px_rgba(52,211,153,0.4)] hover:-translate-y-0.5"
+              >
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#34d399]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <span className="absolute top-0 left-[-100%] w-1/2 h-full bg-gradient-to-r from-transparent via-[#34d399]/40 to-transparent transform -skew-x-12 group-hover:animate-[shine-sweep_1.5s_ease-in-out_infinite]" />
+                <span className="relative z-10 flex items-center gap-2 text-[10px] uppercase font-sans tracking-[0.2em] font-semibold text-[#34d399] group-hover:text-black transition-colors duration-500">
+                  <Phone className="w-3.5 h-3.5" />
+                  <span>Book Viewing</span>
+                </span>
+              </a>
+
+              <button
+                onClick={() => setMobileOpen(!mobileOpen)}
+                className="lg:hidden w-10 h-10 flex items-center justify-center text-[#34d399] rounded-full hover:bg-white/10 transition-all bg-white/5 border border-white/10 backdrop-blur-md"
+                aria-label="Toggle menu"
+              >
+                {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
+            </div>
           </div>
         </div>
       </motion.nav>
@@ -160,7 +148,7 @@ export default function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[85] bg-[#0e0c14]/98 backdrop-blur-3xl flex items-center justify-center"
+            className="fixed inset-0 z-[85] bg-black/98 backdrop-blur-3xl flex items-center justify-center"
           >
             <motion.div className="flex flex-col items-center gap-8">
               {navLinks.map((link, i) => (
@@ -172,7 +160,7 @@ export default function Navbar() {
                   animate={{ opacity: 1, y: 0, rotateX: 0 }}
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ delay: i * 0.05, type: "spring", stiffness: 300, damping: 30 }}
-                  className={`text-2xl sm:text-3xl font-heading font-light tracking-wider hover:text-gold transition-all duration-500 ${activeSection === link.href.replace("#", "") ? "text-gold scale-110 font-medium" : "text-white/50"
+                  className={`text-2xl sm:text-3xl font-heading font-medium tracking-wider hover:text-[#34d399] transition-all duration-500 ${activeSection === link.href.replace("#", "") ? "text-[#34d399] scale-105" : "text-white/50"
                     }`}
                 >
                   {link.label}
@@ -180,9 +168,9 @@ export default function Navbar() {
               ))}
               <div className="mt-8">
                 <a
-                  href="https://wa.link/9ckvr8"
+                  href="https://api.whatsapp.com/send?phone=601115223700&text=Hi%2C+I+am+interested+in+Pavilion+Damansara+Heights"
                   target="_blank"
-                  className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-[#c9a84c] via-[#ffd700] to-[#c9a84c] bg-[length:200%_auto] animate-shine rounded-full text-dark-bg text-sm uppercase tracking-widest font-bold shadow-[0_0_30px_rgba(196,162,101,0.3)] hover:shadow-[0_0_50px_rgba(196,162,101,0.5)] transition-shadow duration-500"
+                  className="btn-emerald"
                 >
                   <Phone className="w-4 h-4" />
                   Book Viewing
@@ -190,7 +178,8 @@ export default function Navbar() {
               </div>
             </motion.div>
           </motion.div>
-        )}
+        )
+        }
       </AnimatePresence>
     </>
   );

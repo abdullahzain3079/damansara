@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
@@ -12,18 +12,18 @@ const bgSlides = [
   { src: "/page_18_img_1.jpeg", label: "Grand Entrance Lobby" },
   { src: "/page_9_img_1.jpeg", label: "L67 Infinity Sky Pool" },
   { src: "/page_10_img_2.jpeg", label: "L66 Sky Garden & Lounge" },
-  { src: "/page_4_img_3.jpeg", label: "Facade - Jalan Bukit Bintang" },
+  { src: "/page_4_img_3.jpeg", label: "Facade - Jalan Damansara Heights" },
   { src: "/page_15_img_3.jpeg", label: "Residence Interior" },
   { src: "/page_15_img_5.jpeg", label: "Premium Suite" },
 ];
 
-// OFFICIAL CONCIERGE SERVICES from Quick Fact for PSQ.docx
+// OFFICIAL CONCIERGE SERVICES
 const officialServices = [
   {
-    icon: Sparkles,
+    icon: ConciergeBell, // Replaced Sparkles
     title: "Housekeeping & Cleaning",
     subtitle: "Official Service",
-    desc: "Professional housekeeping tailored to your schedule - from daily tidying to comprehensive deep cleans, ensuring your residence is always immaculate.",
+    desc: "Professional housekeeping tailored to your schedule, ensuring your residence remains pristine and welcoming.",
     color: "#6ee7b7",
     glow: "rgba(110,231,183,0.22)",
   },
@@ -31,7 +31,7 @@ const officialServices = [
     icon: Anchor,
     title: "Limousine, Private Jet & Yacht",
     subtitle: "Official Service",
-    desc: "Bespoke land, air and sea arrangements - luxury chauffeur-driven transfers, private aviation bookings and exclusive yacht charter coordination.",
+    desc: "Bespoke travel arrangements including luxury chauffeur transfers, aviation bookings, and yacht coordination.",
     color: "#7dd3fc",
     glow: "rgba(125,211,252,0.22)",
   },
@@ -39,34 +39,34 @@ const officialServices = [
     icon: Building2,
     title: "Property Management & Viewing",
     subtitle: "Official Service",
-    desc: "End-to-end property management - maintenance coordination, rental yield optimisation and private showflat viewings for prospective buyers.",
-    color: "#c9a84c",
-    glow: "rgba(201,168,76,0.28)",
+    desc: "Comprehensive management covering maintenance, yield optimization, and exclusive private showflat viewings.",
+    color: "#34d399",
+    glow: "rgba(52, 211, 153,0.28)",
   },
 ];
 
 const extraServices = [
   { icon: ConciergeBell, title: "24/7 Concierge Desk", desc: "Round-the-clock personal concierge - restaurant reservations, event tickets and exclusive access." },
   { icon: Shield, title: "Multi-Tier Security", desc: "Advanced CCTV, card-access and on-site security personnel providing absolute resident safety." },
-  { icon: Home, title: "Fully Furnished Units", desc: "Every residence and corporate suite delivered exclusively fully furnished - move in from day one." },
+  { icon: Home, title: "Semi-Furnished Units", desc: "Every residence is delivered semi-furnished with premium fittings, ready for your personal touch." },
   { icon: Car, title: "Valet & Drop-off", desc: "Designer drop-off portico with dedicated valet parking for residents and guests." },
   { icon: Eye, title: "Private Viewings", desc: "After-hours showflat viewings arranged by appointment through the dedicated concierge team." },
-  { icon: Star, title: "Pavilion KL Link", desc: "Pedestrian link bridge to Pavilion KL - 450+ retail, dining and entertainment options." },
+  { icon: Star, title: "Pavilion Mall Link", desc: "Seamless connection to Pavilion Lifestyle Mall - over 1 million sq.ft. of retail." },
 ];
 
-// Project facts verified from Quick Fact for PSQ.docx
+// Project facts verified from PDH
 const projectFacts = [
-  { label: "Developer", value: "Armani Hartajaya Sdn Bhd", sub: "Under Pavilion Group" },
-  { label: "Tenure", value: "Leasehold 2122", sub: "Fully secure holding" },
-  { label: "Completion", value: "Year 2030", sub: "58 months from SPA" },
-  { label: "Title", value: "Commercial HDA", sub: "Serviced Residence" },
+  { label: "Developer", value: "Impian Ekspresi Sdn Bhd", sub: "Under Pavilion Group" },
+  { label: "Tenure", value: "Freehold", sub: "Fully secure holding" },
+  { label: "Completion", value: "Phase 1: 2025", sub: "Phase 2 in 2026" },
+  { label: "Components", value: "Integrated Hub", sub: "Residences, Corporate, Mall" },
 ];
 
 const stats = [
-  { value: "960", label: "Luxury Residences" },
-  { value: "106", label: "Corporate Suites" },
-  { value: "70K", label: "sq.ft. Facilities" },
-  { value: "24/7", label: "Concierge" },
+  { value: "1,314", label: "Luxury Residences" },
+  { value: "9", label: "Corporate Towers" },
+  { value: "1M+", label: "sq.ft. Retail Mall" },
+  { value: "15.9", label: "Acres Total Area" },
 ];
 
 export default function Concierge() {
@@ -85,7 +85,7 @@ export default function Concierge() {
   const next = () => goTo((current + 1) % bgSlides.length);
 
   return (
-    <section id="concierge" className="relative min-h-screen overflow-hidden bg-[#060914]">
+    <section id="concierge" className="relative min-h-screen overflow-hidden bg-[#040906]">
 
       {/* BG Slider */}
       {bgSlides.map((s, i) => (
@@ -107,11 +107,11 @@ export default function Concierge() {
         </motion.div>
       ))}
       {/* Overlays */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#060914]/98 via-[#060914]/78 to-[#060914]/35" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#060914] via-transparent to-[#060914]/55" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/98 via-black/78 to-black/35" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/55" />
       <div
         className="absolute inset-0 opacity-[0.025]"
-        style={{ backgroundImage: "radial-gradient(ellipse 60% 50% at 70% 50%, rgba(201,168,76,1) 0%, transparent 70%)" }}
+        style={{ backgroundImage: "radial-gradient(ellipse 60% 50% at 70% 50%, rgba(52, 211, 153,1) 0%, transparent 70%)" }}
       />
 
       {/* BG Controls */}
@@ -140,240 +140,182 @@ export default function Concierge() {
 
       <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 pt-16 pb-32 sm:pt-28 sm:pb-32">
 
-        {/* Header */}
-        <div className="mb-14">
+        {/* Header HUD */}
+        <div className="mb-14 flex flex-col items-center text-center">
           <motion.div
-            initial={{ opacity: 0, y: -18 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: -18, scale: 0.95 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true }}
-            className="section-badge mb-5"
+            className="flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#34d399]/30 bg-[#34d399]/10 text-[#34d399] font-sans text-[10px] uppercase tracking-[0.4em] font-bold mb-6 shadow-[0_0_15px_rgba(52,211,153,0.15)] backdrop-blur-md"
           >
-            <ConciergeBell className="w-3 h-3" />White-Glove Living &middot; Pavilion Group
+            <div className="w-1.5 h-1.5 rounded-full bg-[#34d399] animate-pulse" />
+            Pavilion Group &middot; White-Glove Living
           </motion.div>
           <motion.h2
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, filter: "blur(10px)", y: 20 }}
+            whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black text-white leading-tight"
+            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+            className="text-4xl sm:text-5xl md:text-7xl font-heading font-light text-white leading-tight drop-shadow-2xl"
           >
-            Concierge &amp; <br className="hidden md:block" />
-            <span style={{ WebkitTextFillColor: "transparent", background: "linear-gradient(135deg,#c9a84c 0%,#ffd700 50%,#f0d070 100%)", WebkitBackgroundClip: "text", backgroundClip: "text" }}>
-              Lifestyle Services
-            </span>
+            Bespoke <em className="italic font-light text-white/90">Lifestyle</em>
           </motion.h2>
-          <div className="section-divider mt-4 mb-5" />
           <motion.p
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="text-white/72 text-[15px] leading-relaxed max-w-xl"
+            className="text-white/60 font-sans font-light text-sm sm:text-[15px] leading-relaxed max-w-2xl mt-6 mx-auto"
           >
-            Pavilion Square, developed by{" "}
-            <strong className="text-[#e8c050] font-bold">Armani Hartajaya Sdn Bhd under Pavilion Group</strong>,
+            Pavilion Damansara Heights, developed by <strong className="text-[#34d399] font-semibold">Impian Ekspresi Sdn Bhd</strong>,
             delivers an unrivalled suite of bespoke concierge services for residents who expect nothing less than extraordinary.
           </motion.p>
         </div>
 
-        {/* Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mb-10 sm:mb-14"
-        >
-          {stats.map((s, i) => (
+        {/* Floating HUD Grid */}
+        <div className="grid lg:grid-cols-12 gap-6 lg:gap-10">
+
+          {/* Left Column - Services */}
+          <div className="lg:col-span-7 flex flex-col gap-8">
+            {/* Primary Services Block */}
             <motion.div
-              key={s.value}
-              initial={{ opacity: 0, scale: 0.85 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.08 }}
-              className="glow-card rounded-xl sm:rounded-2xl text-center py-4 sm:py-6 px-2 sm:px-3"
+              transition={{ duration: 0.8 }}
+              className="relative p-6 sm:p-8 rounded-2xl bg-[#080d0a]/90 border border-[#34d399]/40 backdrop-blur-xl shadow-2xl overflow-hidden group hover:border-[#34d399]/80 transition-colors duration-500"
             >
-              <div className="text-xl sm:text-3xl md:text-4xl font-heading font-bold stat-number">{s.value}</div>
-              <div className="text-[11px] text-white/60 uppercase tracking-[0.22em] font-semibold">{s.label}</div>
+              <div className="absolute top-0 left-0 w-24 h-[1px] bg-gradient-to-r from-[#34d399] to-transparent" />
+              <div className="absolute top-0 right-0 w-16 h-16 border-t border-r border-[#34d399]/60 rounded-tr-2xl opacity-50 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+
+              <div className="text-[9px] font-sans uppercase tracking-[0.4em] text-[#34d399] font-bold mb-6 flex items-center gap-2">
+                Official Pavilion Services
+              </div>
+
+              <div className="flex flex-col gap-4">
+                {officialServices.map((svc, i) => (
+                  <div key={svc.title} className="group relative overflow-hidden rounded-xl bg-black border border-white/5 hover:border-[#34d399]/40 hover:bg-white/[0.02] transition-all duration-500 p-5 flex items-start gap-5 cursor-default">
+                    {/* Hover Glow Background */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#34d399]/0 via-[#34d399]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+
+                    <div className="relative z-10 w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0 bg-gradient-to-br from-white/5 to-transparent border border-white/10 group-hover:border-[#34d399]/50 transition-all duration-500 shadow-[0_0_15px_rgba(0,0,0,0.5)] group-hover:shadow-[0_0_20px_rgba(52,211,153,0.2)]">
+                      <svc.icon className="w-5 h-5 text-white/50 group-hover:text-[#34d399] transition-colors duration-500" strokeWidth={1.5} />
+                    </div>
+
+                    <div className="relative z-10 flex-1">
+                      <div className="flex items-center gap-3 mb-1">
+                        <span className="text-[15px] sm:text-[16px] font-heading font-medium tracking-wide text-white group-hover:text-[#34d399] transition-colors">{svc.title}</span>
+                      </div>
+                      <p className="text-[13px] font-sans font-light text-white/70 group-hover:text-white/90 leading-relaxed transition-colors">{svc.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </motion.div>
-          ))}
-        </motion.div>
 
-        <div className="grid lg:grid-cols-3 gap-6 sm:gap-10">
-
-          {/* Official Services + Extra grid */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="lg:col-span-2 flex flex-col gap-5"
-          >
-            <div className="text-[10px] uppercase tracking-[0.35em] text-[#c9a84c]/70 font-bold mb-1">
-              Official Pavilion Concierge Services
-            </div>
-
-            {/* 3 official cards with glow-card border animation */}
-            <div className="flex flex-col gap-3 sm:gap-4">
-              {officialServices.map((svc, i) => (
-                <motion.div
-                  key={svc.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="bg-white/5 border border-[#c9a84c]/30 rounded-xl sm:rounded-2xl p-3 sm:p-6 flex gap-3 sm:gap-5 items-start hover:border-[#c9a84c]/60 hover:bg-white/10 transition-colors duration-300"
-                >
-                  <div
-                    className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center flex-shrink-0 transition-all duration-300"
-                    style={{
-                      background: `linear-gradient(135deg, ${svc.glow}, transparent)`,
-                      border: `1.5px solid ${svc.color}44`,
-                      boxShadow: `0 0 20px ${svc.glow}`,
-                    }}
-                  >
-                    <svc.icon className="w-5 h-5 sm:w-7 sm:h-7" style={{ color: svc.color }} />
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-2 flex-wrap">
-                      <span className="text-[13px] sm:text-[15px] font-bold text-white">{svc.title}</span>
-                      <span
-                        className="text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-[0.18em]"
-                        style={{
-                          background: `${svc.color}18`,
-                          border: `1px solid ${svc.color}35`,
-                          color: svc.color,
-                        }}
-                      >
-                        {svc.subtitle}
-                      </span>
-                    </div>
-                    <p className="text-[11px] sm:text-[13px] text-white/72 leading-relaxed">{svc.desc}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Extra services compact grid */}
-            <div className="mt-2">
-              <div className="text-[10px] uppercase tracking-[0.35em] text-white/35 font-bold mb-3">
-                Additional Premium Services
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
-                {extraServices.map((svc, i) => (
-                  <motion.div
-                    key={svc.title}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.05 }}
-                    onMouseEnter={() => setActiveExtra(i)}
-                    onMouseLeave={() => setActiveExtra(null)}
-                    className="bg-white/5 border border-[#c9a84c]/25 rounded-lg sm:rounded-xl p-3 sm:p-4 flex flex-col gap-2 sm:gap-2.5 cursor-default hover:bg-white/10 hover:border-[#c9a84c]/50 transition-all duration-300"
-                  >
-                    <div
-                      className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl flex items-center justify-center transition-all duration-300"
-                      style={{
-                        background: activeExtra === i ? "rgba(201,168,76,0.18)" : "rgba(255,255,255,0.05)",
-                        border: `1px solid ${activeExtra === i ? "rgba(201,168,76,0.5)" : "rgba(255,255,255,0.1)"}`,
-                        boxShadow: activeExtra === i ? "0 0 14px rgba(201,168,76,0.25)" : "none",
-                      }}
-                    >
-                      <svc.icon
-                        className="w-4 h-4 sm:w-5 sm:h-5 transition-colors duration-300"
-                        style={{ color: activeExtra === i ? "#ffd700" : "rgba(255,255,255,0.6)" }}
-                      />
-                    </div>
-                    <div>
-                      <div className="text-[11px] sm:text-[13px] font-bold text-white mb-1 leading-tight">{svc.title}</div>
-                      <div className="text-[10px] sm:text-[11px] text-white/60 leading-relaxed">{svc.desc}</div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Right Panel */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="flex flex-col gap-4"
-          >
-            {/* Project facts */}
-            <div className="bg-[#0e0c12]/60 border border-white/10 rounded-xl sm:rounded-2xl p-4 sm:p-6">
-              <div className="flex items-center gap-2 mb-5">
-                <div className="w-8 h-8 rounded-lg bg-[#c9a84c]/12 border border-[#c9a84c]/25 flex items-center justify-center">
-                  <Building2 className="w-4 h-4 text-[#c9a84c]" />
+            {/* Extra Services Grid */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+            >
+              {extraServices.map((svc, i) => (
+                <div key={svc.title} className="group relative p-5 rounded-xl border border-[#34d399]/20 bg-[#0a0f0d] hover:border-[#34d399]/60 hover:bg-[#34d399]/10 transition-all duration-500 cursor-default flex flex-col items-center text-center shadow-md hover:shadow-[0_0_15px_rgba(52,211,153,0.15)]">
+                  <svc.icon className="w-7 h-7 text-[#34d399]/60 group-hover:text-[#34d399] mb-3 transition-colors duration-500" strokeWidth={1.5} />
+                  <div className="text-[12px] font-sans uppercase tracking-[0.1em] font-medium text-white/90 group-hover:text-white mb-2">{svc.title}</div>
+                  <div className="text-[11px] font-sans font-light text-white/60 group-hover:text-white/80 leading-relaxed">{svc.desc}</div>
                 </div>
-                <span className="text-sm font-bold text-white">Project Overview</span>
+              ))}
+            </motion.div>
+          </div>
+
+          {/* Right Column - Data & CTAs Phase */}
+          <div className="lg:col-span-5 flex flex-col gap-6 lg:gap-8">
+
+            {/* Core Project Data HUD */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="relative p-6 sm:p-8 rounded-2xl bg-[#080d0a]/90 border border-[#34d399]/40 backdrop-blur-xl shadow-2xl overflow-hidden group hover:border-[#34d399]/80 transition-colors duration-500"
+            >
+              <div className="absolute top-0 right-0 w-16 h-16 border-t border-r border-[#34d399]/60 rounded-tr-2xl opacity-50 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+
+              <div className="text-[9px] font-sans uppercase tracking-[0.4em] text-[#34d399] font-bold mb-6 flex items-center gap-2">
+                <Building2 className="w-3 h-3" /> Core Statistics
               </div>
-              <div className="flex flex-col gap-0">
-                {projectFacts.map((f) => (
-                  <div key={f.label} className="flex items-start justify-between gap-3 py-3 border-b border-white/6 last:border-0">
-                    <span className="text-[11px] text-white/45 uppercase tracking-[0.14em] font-semibold flex-shrink-0">
-                      {f.label}
-                    </span>
-                    <div className="text-right">
-                      <div className="text-[13px] font-bold text-white/92">{f.value}</div>
-                      <div className="text-[10px] text-white/38">{f.sub}</div>
-                    </div>
+
+              {/* Minimal Stats Strip */}
+              <div className="grid grid-cols-2 gap-4 mb-8">
+                {stats.map((s) => (
+                  <div key={s.label} className="flex flex-col border-l border-white/10 pl-3">
+                    <span className="text-2xl sm:text-3xl font-heading font-light text-white mb-1 drop-shadow-md">{s.value}</span>
+                    <span className="text-[8px] font-sans uppercase tracking-[0.2em] text-[#34d399]/80 font-semibold">{s.label}</span>
                   </div>
                 ))}
               </div>
-            </div>
 
-            {/* Highlights */}
-            <div className="bg-[#0e0c12]/60 border border-white/10 rounded-xl sm:rounded-2xl p-4 sm:p-6">
-              <div className="flex items-center gap-2 mb-4">
-                <Star className="w-4 h-4 text-[#c9a84c] fill-[#c9a84c]" />
-                <span className="text-sm font-bold text-white">Why Pavilion Square?</span>
+              <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent mb-6" />
+
+              {/* Data Table */}
+              <div className="flex flex-col gap-3">
+                {projectFacts.map((f, i) => (
+                  <div key={f.label} className="flex items-center justify-between group/row p-2 rounded-lg hover:bg-[#34d399]/5 transition-colors border border-transparent hover:border-[#34d399]/20">
+                    <span className="text-[10px] font-sans uppercase tracking-[0.3em] font-bold text-white/50 group-hover/row:text-[#34d399] transition-colors">{f.label}</span>
+                    <div className="h-[1px] flex-1 mx-4 border-b border-dashed border-[#34d399]/20 group-hover/row:border-[#34d399]/60 transition-colors" />
+                    <span className="text-[12px] font-sans font-medium tracking-wide text-white text-right">{f.value}</span>
+                  </div>
+                ))}
               </div>
+            </motion.div>
+
+            {/* Premium Highlights */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="flex-1 flex flex-col justify-center p-6 sm:p-8 rounded-2xl bg-[#080d0a]/90 border border-[#34d399]/30 backdrop-blur-xl shadow-lg hover:border-[#34d399]/60 transition-colors duration-500"
+            >
               <ul className="flex flex-col gap-3">
                 {[
-                  "Exclusively fully furnished  move-in ready",
-                  "Direct link bridge to Pavilion KL Mall",
-                  "Opposite Pavilion KL, Jalan Bukit Bintang",
-                  "Commercial HDA title  full legal protection",
-                  "70,000 sq.ft. lifestyle facilities, 4 levels",
-                  "Leasehold till 2122  96+ years remaining",
+                  "Semi-furnished luxury residences",
+                  "Integrated directly with Pavilion Lifestyle Mall",
+                  "Seamless access to Damansara Heights MRT",
+                  "Freehold title in Kuala Lumpur's most affluent address",
+                  "Handover for Phase 1 starting early 2025",
                 ].map((h) => (
-                  <li key={h} className="flex items-start gap-2.5">
-                    <CheckCircle className="w-4 h-4 text-[#c9a84c] flex-shrink-0 mt-0.5" />
-                    <span className="text-[13px] text-white/75 leading-relaxed">{h}</span>
+                  <li key={h} className="flex items-start gap-3 group">
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#34d399]/20 group-hover:bg-[#34d399] mt-1.5 transition-colors duration-500 shadow-[0_0_5px_rgba(52,211,153,0.5)]" />
+                    <span className="text-[11px] font-sans font-light text-white/60 leading-relaxed group-hover:text-white/90 transition-colors">{h}</span>
                   </li>
                 ))}
               </ul>
-            </div>
+            </motion.div>
 
-            {/* Tagline */}
-            <div className="relative rounded-2xl overflow-hidden p-5 bg-gradient-to-br from-[#c9a84c]/15 to-[#192050]/40 border border-[#c9a84c]/25">
-              <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#c9a84c]/70 to-transparent" />
-              <div className="text-[10px] uppercase tracking-[0.3em] text-[#c9a84c]/65 font-semibold mb-2.5">Our Promise</div>
-              <p className="text-white/82 text-[13px] leading-relaxed italic">
-                &ldquo;From the moment you arrive to every quiet evening at home &mdash; invisible, indispensable, and always exceptional.&rdquo;
-              </p>
-              <div className="mt-3 text-[10px] text-white/32"> Pavilion Square Concierge Team</div>
-            </div>
-
-            <a href="#contact" className="btn-gold rounded-xl py-3 sm:py-4 justify-center w-full">
-              <ConciergeBell className="w-4 h-4" />Register Your Interest
-            </a>
-            <a
-              href="https://wa.link/kgsiw7"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-ghost-gold rounded-xl py-3 sm:py-4 justify-center w-full"
+            {/* CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="flex flex-col sm:flex-row gap-3 mt-auto pt-4"
             >
-              <Anchor className="w-4 h-4" />WhatsApp Enquiry
-            </a>
-          </motion.div>
+              <a href="#contact" className="flex-1 flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#34d399]/10 border border-[#34d399]/40 text-[#34d399] text-[10px] uppercase font-sans tracking-[0.2em] font-bold hover:bg-[#34d399] hover:text-black transition-all duration-300 shadow-[0_0_15px_rgba(52,211,153,0.1)] hover:shadow-[0_0_25px_rgba(52,211,153,0.3)]">
+                <ConciergeBell className="w-3.5 h-3.5" /> Book Viewing
+              </a>
+              <a href="https://api.whatsapp.com/send?phone=601115223700" target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-black border border-white/10 text-white/80 text-[10px] uppercase font-sans tracking-[0.2em] font-bold hover:border-[#34d399]/50 hover:text-white transition-all duration-300">
+                <Anchor className="w-3.5 h-3.5" /> WhatsApp
+              </a>
+            </motion.div>
+          </div>
         </div>
       </div>
 
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#c9a84c]/50 to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#34d399]/30 to-transparent" />
     </section>
   );
 }

@@ -50,7 +50,7 @@ export default function ScrollProgress() {
           aria-label={label}
         >
           <div className={`w-2 h-2 rounded-full transition-all duration-300 ${
-            active === id ? "bg-gold scale-125 shadow-[0_0_8px_rgba(196,162,101,0.4)]" : "bg-glass-border hover:bg-gold/40"
+            active === id ? "bg-gold scale-125 shadow-[0_0_8px_rgba(4, 120, 87,0.4)]" : "bg-glass-border hover:bg-gold/40"
           }`} />
           <div className="absolute right-6 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-[9px] uppercase tracking-widest text-text-muted bg-dark-card/90 backdrop-blur-sm px-2 py-1 rounded pointer-events-none">
             {label}

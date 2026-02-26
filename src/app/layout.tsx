@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Outfit } from "next/font/google";
+import { Montserrat, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import ViewportNormalizer from "@/components/layout/ViewportNormalizer";
 
-const inter = Inter({
+const montserrat = Montserrat({
   variable: "--font-sans",
   subsets: ["latin"],
 });
 
-const outfit = Outfit({
+const playfair = Playfair_Display({
   variable: "--font-heading",
   subsets: ["latin"],
 });
@@ -18,39 +18,39 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#060914",
+  themeColor: "#040906",
 };
 
 export const metadata: Metadata = {
-  title: "Pavilion Square KL | Luxury Residences & Corporate Suites in Bukit Bintang",
+  title: "Pavilion Damansara Heights | Luxury Freehold Residences in Damansara Heights",
   description:
-    "Pavilion Square KL — 67-storey luxury residences and 25-storey corporate suites opposite Pavilion KL Mall. 118m infinity pool, sky wellness, fully furnished units. The epicentre of luxury living in Kuala Lumpur.",
+    "Pavilion Damansara Heights — 1,314 luxury freehold residences across 3 towers (Windsor, Regent, Crown) atop a 1 million sq.ft. Pavilion Lifestyle Mall. MRT-connected, semi-furnished. The Beverly Hills of Kuala Lumpur.",
   keywords: [
-    "luxury residences Kuala Lumpur",
-    "Pavilion Square KL",
-    "infinity pool KL",
-    "Bukit Bintang luxury condo",
-    "serviced residence KL",
+    "luxury residences Damansara Heights",
+    "Pavilion Damansara Heights",
+    "freehold condo KL",
+    "Damansara Heights luxury condo",
+    "Windsor Suites PDH",
+    "Regent Suites PDH",
+    "Crown Residences PDH",
     "Pavilion Group development",
     "luxury property Malaysia",
-    "sky gym Kuala Lumpur",
-    "corporate suites KL",
-    "fully furnished condo KL",
-    "Jalan Raja Chulan property",
-    "KLCC luxury living",
+    "MRT connected residence",
+    "Pavilion Lifestyle Mall",
+    "Damansara Heights freehold",
   ],
   openGraph: {
-    title: "Pavilion Square KL | The Epicentre of Luxury Living",
+    title: "Pavilion Damansara Heights | The Beverly Hills of Kuala Lumpur",
     description:
-      "960 luxury residences, 106 corporate suites, and over 70,000 sq.ft. of world-class facilities. Connected to Pavilion KL Mall via direct link bridge.",
+      "1,314 luxury freehold residences, 9 corporate towers, and 1 million sq.ft. Pavilion Lifestyle Mall. MRT-connected living in Malaysia's most affluent address.",
     type: "website",
     locale: "en_MY",
     images: [
       {
-        url: "https://www.pavillionsquare.com.my/wp-content/uploads/2025/07/Pavillion-Square-Street-View.webp",
+        url: "/pdh/pdh_overview_(luxury_fullpage_p2.jpeg",
         width: 1200,
         height: 630,
-        alt: "Pavilion Square KL",
+        alt: "Pavilion Damansara Heights",
       },
     ],
   },
@@ -72,7 +72,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${inter.variable} ${outfit.variable} antialiased bg-dark-bg text-champagne`}
+        className={`${montserrat.variable} ${playfair.variable} antialiased bg-dark-bg text-champagne`}
       >
         <ViewportNormalizer />
         <SmoothScroll>
