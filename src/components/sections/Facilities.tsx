@@ -1,288 +1,264 @@
 "use client";
 
-import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect } from "react";
 import Image from "next/image";
-import {
-  Waves, Dumbbell, TreePine, Gamepad2, Wind, Sun, Coffee,
-  ChevronLeft, ChevronRight, CheckCircle, Flame, Star, Users
-} from "lucide-react";
+import { Waves, Dumbbell, TreePine, Gamepad2, Star } from "lucide-react";
 
-/* ── Levels data ─────────────────────────────────────── */
 const levels = [
   {
     id: "AQUA",
-    level: "Aquatic Oasis",
+    label: "Aquatic Oasis",
     headline: "Resort-Style Pools",
-    tagline: "Dive into Tranquility",
-    description:
-      "Experience a collection of pristine aquatic facilities designed for relaxation and vitality. Featuring a Lap Pool for fitness, a Children's Pool for family fun, a Heated Lap Pool for evening swims, and a soothing Jacuzzi under the stars.",
-    image: "/page_9_img_1.jpeg",
-    bgImage: "/page_9_img_1.jpeg",
     stat: "4",
     statLabel: "Aquatic Zones",
-    accent: "#06b6d4",
-    features: ["Lap Pool", "Children's Pool", "Heated Lap Pool", "Jacuzzi", "Sun Deck Cabanas", "Poolside Lounge"],
+    image: "/pdh/ct10_e-broucher__p4_img1.jpeg",
+    bgImage: "/pdh/ct10_e-broucher__p6_img1.jpeg",
+    features: ["Lap Pool", "Children's Pool", "Heated Pool", "Jacuzzi", "Sun Deck", "Poolside Lounge"],
     icon: Waves,
   },
   {
     id: "WELL",
-    level: "Fitness & Wellness",
-    headline: "Holistic Health Centre",
-    tagline: "Rejuvenate Mind and Body",
-    description:
-      "A comprehensive wellness sanctuary equipped for your daily health rituals. Elevate your routine in our state-of-the-art Gym and Yoga Room, then unwind in the Sauna or Steam Room, or take a peaceful stroll along the Wellness Trail.",
-    image: "/page_10_img_2.jpeg",
-    bgImage: "/page_10_img_2.jpeg",
+    label: "Fitness & Wellness",
+    headline: "Holistic Health",
     stat: "5+",
     statLabel: "Wellness Spaces",
-    accent: "#10b981",
-    features: ["Fully-Equipped Gym", "Yoga Room", "Sauna & Steam Room", "Wellness Trail", "Meditation Zones", "Fitness Deck"],
+    image: "/pdh/pdh_overview_(luxury_p16_img1.jpeg",
+    bgImage: "/pdh/pdh_overview_(luxury_p16_img1.jpeg",
+    features: ["Equipped Gym", "Yoga Room", "Sauna & Steam", "Wellness Trail", "Fitness Deck", "Meditation Zones"],
     icon: Dumbbell,
   },
   {
     id: "REC",
-    level: "Recreation Hub",
+    label: "Recreation Hub",
     headline: "Curated Entertainment",
-    tagline: "Gather, Play, and Celebrate",
-    description:
-      "Exclusive indoor spaces tailored for leisure and social interactions. Whether hosting guests in the elegant Function and Pre-function Rooms, unwinding with a book in the Library, or enjoying the Game Room, every moment is elevated.",
-    image: "/page_11_img_1.jpeg",
-    bgImage: "/page_12_img_1.jpeg",
     stat: "Elite",
     statLabel: "Social Lounges",
-    accent: "#f59e0b",
+    image: "/pdh/pdh_overview_(luxury_p17_img1.jpeg",
+    bgImage: "/pdh/pdh_overview_(luxury_p17_img1.jpeg",
     features: ["Function Room", "Pre-function Room", "Library Gallery", "Game Room", "Private Lounges", "Reading Nooks"],
     icon: Gamepad2,
   },
   {
     id: "EXT",
-    level: "Outdoor & Convenience",
+    label: "Outdoor & Living",
     headline: "Elevated Living",
-    tagline: "Seamless Daily Convenience",
-    description:
-      "Lush outdoor landscapes meet everyday practicality. Enjoy the sprawling Sky Terrace, Garden Lawn, Outdoor Lounge, and Grill Kitchen for alfresco dining. Seamless conveniences include a Day Care, Laundrette, and Prayer Room.",
-    image: "/page_13_img_1.jpeg",
-    bgImage: "/page_14_img_1.jpeg",
-    stat: "Seamless",
-    statLabel: "Lifestyle Integration",
-    accent: "#84cc16",
+    stat: "∞",
+    statLabel: "Lifestyle",
+    image: "/pdh/pdh_overview_(luxury_p18_img1.jpeg",
+    bgImage: "/pdh/pdh_overview_(luxury_p18_img1.jpeg",
     features: ["Sky Terrace", "Garden Lawn & BBQ", "Grill Kitchen", "Day Care Center", "Laundrette", "Prayer Room"],
     icon: TreePine,
   },
 ];
 
-/* ── Strip images ────────────────────────────────────── */
-const stripImages = [
-  "/page_9_img_1.jpeg",
-  "/page_8_img_1.jpeg",
-  "/page_10_img_2.jpeg",
-  "/page_11_img_1.jpeg",
-  "/page_12_img_1.jpeg",
-  "/page_14_img_1.jpeg",
-  "/page_9_img_1.jpeg",
-  "/page_13_img_1.jpeg",
-];
-
 export default function Facilities() {
-  const sectionRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   const active = levels[activeIdx];
 
-  /* Auto-advance levels */
   useEffect(() => {
     if (paused) return;
     const t = setInterval(() => setActiveIdx((i) => (i + 1) % levels.length), 6000);
     return () => clearInterval(t);
   }, [paused]);
 
-  const selectLevel = (i: number) => { setActiveIdx(i); setPaused(true); setTimeout(() => setPaused(false), 10000); };
+  const selectLevel = (i: number) => {
+    setActiveIdx(i);
+    setPaused(true);
+    setTimeout(() => setPaused(false), 10000);
+  };
 
   return (
-    <section id="facilities" ref={sectionRef} className="relative min-h-screen overflow-hidden bg-black">
+    <section id="facilities" className="relative overflow-hidden min-h-screen">
 
-      {/* Full-bleed background per level */}
-      {levels.map((l, i) => (
+      {/* ── Full-bleed background ── */}
+      <AnimatePresence>
         <motion.div
-          key={l.id}
+          key={`fac-bg-${activeIdx}`}
+          initial={{ opacity: 0, scale: 1.05 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1.6, ease: "easeInOut" }}
           className="absolute inset-0"
-          animate={{ opacity: i === activeIdx ? 1 : 0 }}
-          transition={{ duration: 1.4, ease: "easeInOut" }}
         >
-          <Image src={l.bgImage} alt={l.headline} fill sizes="100vw" priority={i === 0} className="object-cover kb-zoom-bg" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/96 via-black/80 to-black/40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/50" />
+          <Image src={active.bgImage} alt="" fill sizes="100vw" priority className="object-cover" />
         </motion.div>
-      ))}
+      </AnimatePresence>
 
-      {/* Content */}
-      <div className="relative z-10 min-h-screen flex flex-col max-w-7xl mx-auto w-full px-4 sm:px-6 py-16 sm:py-28">
+      {/* ── Overlays — warm umber, NOT black ── */}
+      {/* Center-split: slightly darker left for text, let right show image */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#1A1208]/92 via-[#1A1208]/70 to-[#1A1208]/30" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#1A1208]/80 via-transparent to-[#1A1208]/50" />
+      {/* Gold shimmer accent lines */}
+      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#C49A38] to-transparent opacity-90" />
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C49A38]/60 to-transparent" />
 
-        {/* Section heading */}
+      {/* ── Content ── */}
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-16 sm:py-24 min-h-screen flex flex-col justify-center">
+
+        {/* Header */}
         <div className="mb-10">
           <motion.div
-            initial={{ opacity: 0, y: -20, filter: "blur(10px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            initial={{ opacity: 0, y: -10 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-[#34d399] font-sans text-[10px] uppercase tracking-[0.4em] font-semibold flex items-center gap-3 mb-5"
+            className="text-[#C49A38] font-sans text-[10px] uppercase tracking-[0.45em] font-bold flex items-center gap-3 mb-4"
           >
             <Star className="w-3.5 h-3.5" />
             World-Class Lifestyle Amenities
           </motion.div>
           <motion.h2
-            initial={{ opacity: 0, filter: "blur(10px)", y: 20 }}
-            whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className="text-3xl sm:text-5xl md:text-6xl font-heading font-normal text-white leading-tight drop-shadow-lg"
           >
-            Sky-High <em className="italic font-light text-white/90">Facilities</em>
-            <br /><span className="platinum-gradient-text uppercase font-medium tracking-wide">Like No Other</span>
+            Sky-High <em className="italic font-light text-[#C49A38]">Facilities</em>
           </motion.h2>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            style={{ transformOrigin: "left center" }}
-            className="section-divider mt-4"
-          />
+          <div className="mt-4 w-16 h-[2px] bg-gradient-to-r from-[#C49A38] to-transparent" />
         </div>
 
-        {/* Glassmorphic Level Navigation Bar */}
-        <div className="flex items-center gap-6 mb-8 lg:mb-12 border-b border-white/10 pb-4 overflow-x-auto scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0">
+        {/* Tab pills */}
+        <div className="flex items-center gap-2 mb-10 flex-wrap">
           {levels.map((l, i) => (
             <button
               key={l.id}
               onClick={() => selectLevel(i)}
-              className={`relative pb-3 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-sans font-bold transition-all duration-300 whitespace-nowrap flex items-center gap-2 ${i === activeIdx ? "text-[#34d399] drop-shadow-[0_0_8px_rgba(52,211,153,0.5)]" : "text-white/40 hover:text-white/80"}`}
+              className={`relative flex items-center gap-2 px-5 py-2.5 rounded-full text-[10px] uppercase tracking-[0.2em] font-sans font-bold transition-all duration-400 overflow-hidden group ${i === activeIdx
+                ? "bg-[#C49A38] text-black shadow-[0_6px_24px_rgba(196,154,56,0.45)]"
+                : "bg-white/10 text-white/60 border border-white/15 hover:border-[#C49A38]/50 hover:text-[#C49A38] backdrop-blur-sm"
+                }`}
             >
-              <l.icon className={`w-3.5 h-3.5 transition-colors duration-300 ${i === activeIdx ? "text-[#34d399]" : "text-white/30"}`} strokeWidth={i === activeIdx ? 2 : 1.5} />
-              <span className={`transition-opacity duration-300 ${i === activeIdx ? "opacity-100" : "opacity-0 hidden sm:inline-block sm:opacity-50"}`}>//</span>
-              {l.headline.split(" ").slice(0, 2).join(" ")}
               {i === activeIdx && (
-                <motion.div layoutId="fac-tab-glow" className="absolute bottom-[-1px] left-0 right-0 h-[2px] bg-[#34d399] shadow-[0_0_10px_rgba(52,211,153,0.8)]" />
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
               )}
+              <l.icon className="w-3.5 h-3.5 relative z-10" strokeWidth={i === activeIdx ? 2 : 1.5} />
+              <span className="relative z-10">{l.label}</span>
             </button>
           ))}
         </div>
 
-        {/* Main content area — Cinematic Framed Layout */}
-        <div className="flex-1 grid lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
+        {/* ── EQUAL 2-column grid (6/6) ── */}
+        <div className="grid lg:grid-cols-2 gap-6 items-stretch">
 
-          {/* Left — Details Panel (Glassmorphic HUD) */}
-          <div className="lg:col-span-5 flex flex-col justify-center">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active.id}
-                initial={{ opacity: 0, x: -50, filter: "blur(10px)" }}
-                animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-                exit={{ opacity: 0, x: 50, filter: "blur(10px)" }}
-                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="relative p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-[#050505]/90 to-black/80 border border-white/10 backdrop-blur-xl shadow-2xl overflow-hidden"
-              >
-                {/* HUD Decoration Lines */}
-                <div className="absolute top-0 left-0 w-24 h-[1px] bg-gradient-to-r from-[#34d399]/80 to-transparent" />
-                <div className="absolute top-0 left-0 w-[1px] h-24 bg-gradient-to-b from-[#34d399]/80 to-transparent" />
+          {/* LEFT column — Detail panel */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`panel-${active.id}`}
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 30 }}
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-col gap-4 h-full"
+            >
+              {/* Main info card — glassmorphism */}
+              <div className="flex-1 relative p-7 sm:p-8 rounded-3xl bg-white/10 border border-white/15 backdrop-blur-md overflow-hidden shadow-[0_8px_40px_rgba(0,0,0,0.2)]">
+                {/* Corner gold brackets */}
+                <div className="absolute top-0 left-0 w-12 h-[2px] bg-[#C49A38]" />
+                <div className="absolute top-0 left-0 w-[2px] h-12 bg-[#C49A38]" />
+                <div className="absolute bottom-0 right-0 w-12 h-[2px] bg-[#C49A38]/40" />
+                <div className="absolute bottom-0 right-0 w-[2px] h-12 bg-[#C49A38]/40" />
 
-                {/* Level badge */}
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm mb-6 text-[9px] sm:text-[10px] uppercase tracking-[0.3em] font-sans font-bold border border-[#34d399]/40 text-[#34d399] bg-[#34d399]/10 shadow-[0_0_15px_rgba(52,211,153,0.15)]">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#34d399] animate-pulse" />
-                  {active.level}
+                {/* Badge */}
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#C49A38]/50 bg-[#C49A38]/15 mb-6">
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#C49A38] animate-pulse shadow-[0_0_8px_rgba(196,154,56,0.9)]" />
+                  <span className="text-[9px] uppercase tracking-[0.35em] font-sans font-bold text-[#C49A38]">{active.label}</span>
                 </div>
 
-                <h3 className="text-4xl sm:text-5xl lg:text-5xl font-heading font-light text-white mb-2 leading-tight drop-shadow-md">
+                <h3 className="text-3xl sm:text-4xl font-heading font-normal text-white mb-7 leading-tight drop-shadow-md">
                   {active.headline}
                 </h3>
-                <div className="text-[#34d399]/80 text-[11px] uppercase tracking-[0.2em] mb-6 font-sans font-semibold">{active.tagline}</div>
 
-                <p className="text-white/60 leading-relaxed mb-8 text-sm sm:text-base font-light font-sans">
-                  {active.description}
-                </p>
-
-                {/* Features grid - Minimalist Text */}
-                <div className="grid grid-cols-2 gap-x-2 gap-y-4 mb-8">
+                {/* Feature tags */}
+                <div className="flex flex-wrap gap-2">
                   {active.features.map((f, i) => (
-                    <motion.div
+                    <motion.span
                       key={f}
-                      initial={{ opacity: 0, y: 10 }}
+                      initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.4, delay: i * 0.05 }}
-                      className="flex items-center gap-2.5 group cursor-default"
+                      transition={{ duration: 0.3, delay: i * 0.05 }}
+                      className="text-[9px] font-sans font-bold uppercase tracking-widest text-[#C49A38] px-3.5 py-1.5 rounded-full border border-[#C49A38]/35 bg-[#C49A38]/10 backdrop-blur-sm hover:border-[#C49A38]/70 hover:bg-[#C49A38]/20 transition-all duration-300 cursor-default"
                     >
-                      <div className="w-1.5 h-1.5 rounded-sm border border-[#34d399]/50 group-hover:bg-[#34d399] transition-all duration-300 transform group-hover:rotate-45" />
-                      <span className="text-[11px] font-sans text-white/50 group-hover:text-white/90 uppercase tracking-widest transition-colors">{f}</span>
-                    </motion.div>
+                      {f}
+                    </motion.span>
                   ))}
                 </div>
+              </div>
 
-                {/* Big stat - Neon Box */}
-                <div className="flex items-center justify-between p-5 rounded-xl bg-black border border-white/5 relative group hover:border-[#34d399]/30 transition-colors duration-500 overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#34d399]/0 via-[#34d399]/5 to-[#34d399]/0 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-
-                  <div className="relative z-10 flex flex-col">
-                    <div className="text-[9px] font-sans uppercase tracking-[0.3em] text-[#34d399]/60 font-medium mb-1">{active.statLabel}</div>
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-4xl sm:text-5xl font-heading font-normal text-white drop-shadow-lg leading-none">{active.stat}</span>
-                    </div>
+              {/* Stat card — solid gold */}
+              <div className="relative p-6 rounded-3xl bg-[#C49A38] overflow-hidden shadow-[0_8px_30px_rgba(196,154,56,0.4)]">
+                <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent" />
+                <div className="absolute top-0 left-[-100%] w-1/2 h-full bg-gradient-to-r from-transparent via-white/25 to-transparent animate-[shine-sweep_4s_ease-in-out_infinite]" />
+                <div className="relative z-10 flex items-center justify-between">
+                  <div>
+                    <div className="text-[9px] font-sans uppercase tracking-[0.3em] font-bold text-black/55 mb-1">{active.statLabel}</div>
+                    <div className="text-5xl font-heading font-normal text-black leading-none">{active.stat}</div>
                   </div>
-
-                  <div className="relative z-10 w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:border-[#34d399]/50 group-hover:bg-[#34d399]/10 transition-all duration-500 transform group-hover:scale-110">
-                    <active.icon className="w-5 h-5 text-white/40 group-hover:text-[#34d399] transition-colors duration-500" strokeWidth={1.5} />
+                  <div className="w-16 h-16 rounded-full border-2 border-black/15 flex items-center justify-center bg-black/10">
+                    <active.icon className="w-7 h-7 text-black/70" strokeWidth={1.5} />
                   </div>
                 </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
 
-          {/* Right — Cinematic Image Display */}
-          <div className="lg:col-span-7 relative flex items-center h-full min-h-[400px]">
+          {/* RIGHT column — Image card (SAME height as left) */}
+          <div className="relative">
             <AnimatePresence mode="wait">
               <motion.div
                 key={`img-${active.id}`}
-                initial={{ opacity: 0, scale: 0.9, filter: "brightness(0.5) blur(20px)" }}
-                animate={{ opacity: 1, scale: 1, filter: "brightness(1) blur(0px)" }}
-                exit={{ opacity: 0, scale: 1.05, filter: "brightness(2) blur(10px)" }}
-                transition={{ duration: 1.2, ease: [0.25, 1, 0.35, 1] }}
-                className="absolute inset-0 rounded-2xl overflow-hidden border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] group"
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 1.02 }}
+                transition={{ duration: 1.0, ease: [0.25, 1, 0.35, 1] }}
+                className="absolute inset-0 rounded-3xl overflow-hidden border border-white/15 shadow-[0_12px_60px_rgba(0,0,0,0.35)] group"
               >
-                {/* HUD Corner Accents */}
-                <div className="absolute top-4 left-4 w-8 h-8 border-t border-l border-[#34d399]/50 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                <div className="absolute bottom-4 right-4 w-8 h-8 border-b border-r border-[#34d399]/50 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                {/* Corner brackets on hover */}
+                <div className="absolute top-5 left-5 w-10 h-10 border-t-2 border-l-2 border-[#C49A38]/70 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute bottom-5 right-5 w-10 h-10 border-b-2 border-r-2 border-[#C49A38]/70 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-                <Image src={active.image} alt={active.headline} fill sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover transition-transform duration-[3s] ease-out group-hover:scale-110 mix-blend-luminosity hover:mix-blend-normal" />
+                <Image
+                  src={active.image}
+                  alt={active.headline}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  priority
+                  className="object-cover transition-transform duration-[3s] ease-out group-hover:scale-105"
+                />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-transparent opacity-60" />
+                {/* Gradient — warm umber, not black */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1A1208]/80 via-transparent to-transparent" />
 
-                <div className="absolute bottom-6 left-6 z-20">
-                  <div className="text-[10px] font-sans uppercase tracking-[0.4em] font-bold text-[#34d399] bg-black/60 px-3 py-1.5 rounded-full border border-[#34d399]/30 backdrop-blur-md inline-block shadow-[0_0_10px_rgba(52,211,153,0.3)]">
-                    Zone // {active.id}
+                {/* Bottom HUD */}
+                <div className="absolute bottom-0 left-0 right-0 p-6 z-20">
+                  <div className="flex items-end justify-between">
+                    <div>
+                      <div className="text-[9px] uppercase tracking-[0.35em] text-[#C49A38] font-bold font-sans mb-2">Zone · {active.id}</div>
+                      <div className="text-2xl sm:text-3xl font-heading font-light text-white drop-shadow-lg">{active.headline}</div>
+                    </div>
+                    {/* Dot indicators */}
+                    <div className="flex flex-col gap-1.5 items-end">
+                      {levels.map((_, i) => (
+                        <button
+                          key={i}
+                          onClick={() => selectLevel(i)}
+                          className={`rounded-full transition-all duration-500 ${i === activeIdx
+                            ? "bg-[#C49A38] w-6 h-2 shadow-[0_0_10px_rgba(196,154,56,0.8)]"
+                            : "bg-white/30 hover:bg-[#C49A38]/60 w-2 h-2"
+                            }`}
+                        />
+                      ))}
+                    </div>
                   </div>
                 </div>
               </motion.div>
             </AnimatePresence>
           </div>
-        </div>
 
-        {/* Image strip - Cyberpunk Border Style */}
-        <div className="mt-12 overflow-hidden border-t border-b border-white/5 bg-black/30 py-4 backdrop-blur-sm relative">
-          <div className="absolute top-0 left-0 bottom-0 w-16 bg-gradient-to-r from-black to-transparent z-10" />
-          <div className="absolute top-0 right-0 bottom-0 w-16 bg-gradient-to-l from-black to-transparent z-10" />
-          <div className="flex gap-4" style={{ animation: "marquee 40s linear infinite", width: "max-content", willChange: "transform" }}>
-            {[...stripImages, ...stripImages].map((src, i) => (
-              <div key={i} className="relative w-24 h-16 sm:w-40 sm:h-24 rounded-lg overflow-hidden flex-shrink-0 border border-white/10 group">
-                <div className="absolute inset-0 bg-[#34d399]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 mix-blend-overlay" />
-                <Image src={src} alt="" fill sizes="(max-width: 768px) 96px, 160px" className="object-cover transition-transform duration-[2s] group-hover:scale-110 grayscale group-hover:grayscale-0" />
-              </div>
-            ))}
-          </div>
         </div>
       </div>
-
-      {/* Bottom gold line */}
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#34d399]/30 to-transparent" />
     </section>
   );
 }

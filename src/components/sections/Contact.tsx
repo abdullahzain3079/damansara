@@ -4,78 +4,30 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import {
-  Phone, Mail, MapPin, Clock, Facebook, Instagram, Globe,
-  ExternalLink, CheckCircle, ChevronLeft, ChevronRight,
-  MessageSquare, Send, AlertCircle,
+  Phone, Mail, MapPin, MessageSquare, Send,
+  Facebook, Instagram, Globe, ExternalLink,
+  ChevronLeft, ChevronRight, CheckCircle, Star,
 } from "lucide-react";
 
-/* ── Gallery images ──────────────────────────────────── */
+/* ── Gallery images ─────────────────────────────────── */
 const gallery = [
-  "/pdh/pdh_overview_(luxury_fullpage_p2.jpeg",
-  "/pdh/pdh_overview_(luxury_fullpage_p5.jpeg",
-  "/pdh/pdh_r1_&_r2_1br_e-br_fullpage_p5.jpeg",
-  "/pdh/pdh_overview_(luxury_fullpage_p10.jpeg",
-  "/pdh/pdh_r1_&_r2_1br_e-br_fullpage_p4.jpeg",
-  "/pdh/pdh_overview_(luxury_fullpage_p3.jpeg",
-  "/pdh/pdh_r1_&_r2_1br_e-br_fullpage_p7.jpeg",
-  "/pdh/pdh_r1_&_r2_1br_e-br_fullpage_p8.jpeg",
-  "/pdh/pdh_overview_(luxury_fullpage_p11.jpeg",
-  "/pdh/pdh_r1_&_r2_1br_e-br_fullpage_p10.jpeg",
+  { src: "/pdh/ct10_e-broucher__p3_img1.jpeg", label: "Grand Arrival Lobby" },
+  { src: "/pdh/ct10_e-broucher__p4_img1.jpeg", label: "Sky Pool — Level 67" },
+  { src: "/pdh/imperial_resi_e-broc_fullpage_p5.jpeg", label: "Luxury Residence Interior" },
+  { src: "/pdh/pdh_overview_(luxury_p16_img1.jpeg", label: "Rooftop Sky Garden" },
+  { src: "/pdh/pdh_r1_&_r2_1br_e-br_p4_img1.jpeg", label: "Premium Suite Living" },
+  { src: "/pdh/(feb_2026)_pdh_rc_ro_p1_img3.jpeg", label: "Facade — Damansara Heights" },
+  { src: "/pdh/ct10_e-broucher__p6_img1.jpeg", label: "Dining & Entertainment" },
+  { src: "/pdh/pdh_overview_(luxury_p6_img1.jpeg", label: "Master Bedroom" },
+  { src: "/pdh/pdh_overview_(luxury_p17_img1.jpeg", label: "Aerial Pavilion View" },
+  { src: "/pdh/pdh_overview_(luxury_p18_img1.jpeg", label: "Crown Penthouse" },
 ];
 
-/* ── Form options ────────────────────────────────────── */
-const unitTypes = [
-  "Windsor — Studio (504 sqft)",
-  "Windsor — 1BR + Study (770 sqft)",
-  "Windsor — 2BR (966 sqft)",
-  "Windsor — 2BR + Study (1,100 sqft)",
-  "Regent — 1BR + Study (772 sqft)",
-  "Regent — 2BR + Study (1,272 sqft)",
-  "Regent — 3BR (1,255 sqft)",
-  "Crown — 2,303 sqft",
-  "Crown — 2,803 sqft",
-];
-
-const budgetRanges = [
-  "RM 1.2M – RM 1.5M",
-  "RM 1.5M – RM 2M",
-  "RM 2M – RM 3M",
-  "RM 3M – RM 5M",
-  "Above RM 5M",
-];
-
-const hearAboutUs = [
-  "iProperty.com.my",
-  "PropertyGuru",
-  "Mudah.my",
-  "Facebook / Instagram",
-  "Friend / Referral",
-  "Sales Gallery Visit",
-  "Newspaper / Magazine",
-  "Other",
-];
-
-const nationalities = [
-  "Malaysian",
-  "Singaporean",
-  "Chinese",
-  "Taiwanese",
-  "Hong Kong",
-  "Indonesian",
-  "Japanese",
-  "Korean",
-  "British",
-  "Australian",
-  "Other",
-];
-
-/* ── Contact details ─────────────────────────────────── */
 const contactInfo = [
   { icon: Phone, label: "Sales Line", value: "+6011-1522 3700", href: "tel:+601115223700" },
-  { icon: Phone, label: "Mobile / WhatsApp", value: "+6011 2880 8088", href: "https://api.whatsapp.com/send?phone=601115223700" },
-  { icon: Mail, label: "Email Enquiry", value: "sales@paviliondamansaraheights.com", href: "mailto:sales@paviliondamansaraheights.com" },
-  { icon: MapPin, label: "Sales Gallery", value: "Level 3, Menara Khuan Choo, 75A Jalan Damansara, Damansara Heights, 50490 Kuala Lumpur", href: "https://maps.google.com/?q=Pavilion+Square+KL" },
-  { icon: Clock, label: "Opening Hours", value: "Monday – Sunday: 10:00 AM – 7:00 PM", href: null },
+  { icon: MessageSquare, label: "WhatsApp", value: "+6011 2880 8088", href: "https://api.whatsapp.com/send?phone=601115223700" },
+  { icon: Mail, label: "Email", value: "sales@paviliondamansaraheights.com", href: "mailto:sales@paviliondamansaraheights.com" },
+  { icon: MapPin, label: "Gallery", value: "Jalan Damansara, Damansara Heights, KL", href: null },
 ];
 
 const socials = [
@@ -85,63 +37,38 @@ const socials = [
 ];
 
 const quickLinks = [
-  { label: "About Pavilion Damansara Heights", href: "#" },
   { label: "Unit Layouts", href: "#unit-layouts" },
   { label: "Facilities", href: "#facilities" },
   { label: "Concierge Services", href: "#concierge" },
   { label: "Location", href: "#location" },
 ];
 
-/* ── Form field helper ───────────────────────────────── */
-function InputField({ label, required, error, children }: { label: string; required?: boolean; error?: string; children: React.ReactNode }) {
-  return (
-    <div className="flex flex-col gap-2 relative group">
-      <label className="text-[11px] font-sans font-bold text-white/60 uppercase tracking-[0.15em] transition-colors group-focus-within:text-[#34d399]">
-        {label} {required && <span className="text-[#34d399] ml-1">*</span>}
-      </label>
-      {children}
-      {error && (
-        <div className="flex items-center gap-1.5 text-red-400 text-[11px] mt-1 bg-red-400/10 px-3 py-1.5 rounded-md border border-red-400/20 w-fit">
-          <AlertCircle className="w-3.5 h-3.5" />
-          {error}
-        </div>
-      )}
-    </div>
-  );
-}
-
-const inputCls =
-  "w-full bg-[#0a0f0d] border border-white/10 rounded-xl px-5 py-4 text-[14px] font-sans text-white placeholder-white/20 hover:border-white/30 focus:outline-none focus:border-[#34d399]/60 focus:bg-[#34d399]/5 appearance-none focus:shadow-[0_0_20px_rgba(52,211,153,0.15)] transition-all duration-300";
-
-const selectCls = inputCls + " cursor-pointer bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%208l5%205%205-5%22%20stroke%3D%22%23ffffff%22%20fill%3D%22none%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[length:16px_16px] bg-[position:right_1rem_center] bg-no-repeat pr-12";
-
-/* ── Component ───────────────────────────────────────── */
+/* ─────────────────────────────────────────────────── */
 export default function Contact() {
-  /* Gallery state */
+  /* Gallery */
   const [galIdx, setGalIdx] = useState(0);
   const galPaused = useRef(false);
   useEffect(() => {
-    const t = setInterval(() => { if (!galPaused.current) setGalIdx((i) => (i + 1) % gallery.length); }, 3800);
+    const t = setInterval(() => { if (!galPaused.current) setGalIdx((i) => (i + 1) % gallery.length); }, 4500);
     return () => clearInterval(t);
   }, []);
-  const galPrev = () => { galPaused.current = true; setGalIdx((i) => (i - 1 + gallery.length) % gallery.length); setTimeout(() => { galPaused.current = false; }, 7000); };
-  const galNext = () => { galPaused.current = true; setGalIdx((i) => (i + 1) % gallery.length); setTimeout(() => { galPaused.current = false; }, 7000); };
+  const goGal = (i: number) => { galPaused.current = true; setGalIdx(i); setTimeout(() => { galPaused.current = false; }, 8000); };
+  const galPrev = () => goGal((galIdx - 1 + gallery.length) % gallery.length);
+  const galNext = () => goGal((galIdx + 1) % gallery.length);
 
-  /* Form state */
-  const [form, setForm] = useState({ salutation: "Mr", name: "", nric: "", nationality: "Malaysian", email: "", phone: "", propertyType: "Residential", unitType: "", budget: "", hearAbout: "", message: "", pdpa: false });
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  /* Form */
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const set = (k: string, v: string | boolean) => { setForm((f) => ({ ...f, [k]: v })); if (errors[k]) setErrors((e) => { const n = { ...e }; delete n[k]; return n; }); };
+  const set = (k: string, v: string) => { setForm(f => ({ ...f, [k]: v })); if (errors[k]) setErrors(e => { const n = { ...e }; delete n[k]; return n; }); };
 
   const validate = () => {
     const e: Record<string, string> = {};
-    if (!form.name.trim()) e.name = "Full name is required";
+    if (!form.name.trim()) e.name = "Name is required";
     if (!form.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) e.email = "Valid email required";
-    if (!form.phone.match(/^(\+?6?0)[0-9]{8,10}$/)) e.phone = "Valid Malaysian phone required";
-    if (!form.unitType) e.unitType = "Please select a unit type";
-    if (!form.pdpa) e.pdpa = "PDPA consent is required";
+    if (!form.message.trim()) e.message = "Message required";
     return e;
   };
 
@@ -150,324 +77,375 @@ export default function Contact() {
     const e = validate();
     if (Object.keys(e).length) { setErrors(e); return; }
     setSubmitting(true);
-    await new Promise((r) => setTimeout(r, 1500)); // ~API call
+    await new Promise(r => setTimeout(r, 1400));
     setSubmitting(false);
     setSubmitted(true);
   };
 
-  return (
-    <section id="contact" className="relative overflow-hidden bg-black">
+  const inputCls = "w-full bg-white border border-[#C49A38]/20 rounded-2xl px-5 py-4 text-[14px] font-sans text-[#333333] placeholder-[#999999] focus:outline-none focus:border-[#C49A38] focus:shadow-[0_0_0_3px_rgba(196,154,56,0.1)] transition-all duration-300";
 
-      {/* ── GALLERY HERO ──────────────────────────────── */}
-      <div className="relative h-[60vh] sm:h-[70vh] overflow-hidden">
-        {gallery.map((src, i) => (
-          <motion.div key={i} className="absolute inset-0" animate={{ opacity: i === galIdx ? 1 : 0 }} transition={{ duration: 1.4 }}>
-            <Image src={src} alt="Pavilion Damansara Heights" fill sizes="100vw" priority={i === 0} className="object-cover kb-zoom-bg" style={{ filter: "brightness(0.45)" }} />
+  return (
+    <section id="contact" className="relative overflow-hidden bg-[#FDFBF7]">
+
+      {/* ══════════════════════════════════════
+          GALLERY SECTION
+      ══════════════════════════════════════ */}
+      <div id="gallery" className="relative h-[85vh] overflow-hidden">
+
+        {/* Slides */}
+        {gallery.map((g, i) => (
+          <motion.div
+            key={i}
+            className="absolute inset-0"
+            animate={{ opacity: i === galIdx ? 1 : 0 }}
+            transition={{ duration: 1.6, ease: "easeInOut" }}
+          >
+            <Image
+              src={g.src}
+              alt={g.label}
+              fill
+              sizes="100vw"
+              priority={i === 0}
+              className="object-cover"
+            />
           </motion.div>
         ))}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 to-black/10" />
 
-        {/* Gallery controls */}
-        <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-between px-5 z-10">
-          <button onClick={galPrev} className="slider-arrow"><ChevronLeft className="w-4 h-4" /></button>
-          <button onClick={galNext} className="slider-arrow"><ChevronRight className="w-4 h-4" /></button>
-        </div>
-        <div className="absolute bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 overflow-x-auto max-w-[90vw] scrollbar-hide px-2 gap-1.5">
-          {gallery.map((_, i) => <button key={i} onClick={() => { galPaused.current = true; setGalIdx(i); setTimeout(() => { galPaused.current = false; }, 7000); }} className={`slider-dot ${i === galIdx ? "active" : ""}`} />)}
+        {/* Warm umber overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1A1208]/85 via-[#1A1208]/30 to-[#1A1208]/50" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1A1208]/60 via-transparent to-transparent" />
+        {/* Gold accent lines */}
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#C49A38] to-transparent opacity-90" />
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C49A38]/60 to-transparent" />
+
+        {/* Section label top-left */}
+        <div className="absolute top-10 left-1/2 -translate-x-1/2 z-20">
+          <div className="flex items-center gap-3 px-5 py-2 rounded-full border border-[#C49A38]/40 bg-[#1A1208]/50 backdrop-blur-md">
+            <Star className="w-3.5 h-3.5 text-[#C49A38]" />
+            <span className="text-[10px] font-sans uppercase tracking-[0.45em] font-bold text-[#C49A38]">Explore The Gallery</span>
+          </div>
         </div>
 
-        {/* Headline */}
-        <div className="absolute bottom-12 left-0 right-0 px-6 max-w-7xl mx-auto">
-          <motion.div initial={{ opacity: 0, y: -15, filter: "blur(10px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true }} className="text-[#34d399] font-sans text-[10px] uppercase tracking-[0.4em] font-semibold flex items-center gap-3 mb-5">
-            <Mail className="w-3.5 h-3.5" />Get In Touch
-          </motion.div>
-          <motion.h2 initial={{ opacity: 0, y: 30, filter: "blur(10px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true }} transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }} className="text-3xl sm:text-5xl md:text-6xl font-heading font-normal text-white leading-tight mb-4 drop-shadow-lg">
-            Register Your <em className="italic font-light text-white/90">Interest</em>
-          </motion.h2>
+        {/* Prev / Next arrows */}
+        <button
+          onClick={galPrev}
+          className="absolute left-6 top-1/2 -translate-y-1/2 z-20 w-14 h-14 rounded-full border-2 border-white/25 bg-[#1A1208]/40 backdrop-blur-md flex items-center justify-center text-white hover:border-[#C49A38] hover:bg-[#C49A38]/20 transition-all duration-300 group"
+        >
+          <ChevronLeft className="w-6 h-6 group-hover:text-[#C49A38] transition-colors" />
+        </button>
+        <button
+          onClick={galNext}
+          className="absolute right-6 top-1/2 -translate-y-1/2 z-20 w-14 h-14 rounded-full border-2 border-white/25 bg-[#1A1208]/40 backdrop-blur-md flex items-center justify-center text-white hover:border-[#C49A38] hover:bg-[#C49A38]/20 transition-all duration-300 group"
+        >
+          <ChevronRight className="w-6 h-6 group-hover:text-[#C49A38] transition-colors" />
+        </button>
+
+        {/* Bottom HUD — label + thumbnail strip */}
+        <div className="absolute bottom-0 left-0 right-0 z-20 px-6 pb-6">
+          {/* Active image caption */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={galIdx}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.4 }}
+              className="mb-4 flex items-center gap-3"
+            >
+              <div className="w-6 h-[2px] bg-[#C49A38]" />
+              <span className="text-[11px] font-sans uppercase tracking-[0.35em] text-[#C49A38] font-bold">{gallery[galIdx].label}</span>
+              <span className="text-[10px] text-white/40">{galIdx + 1} / {gallery.length}</span>
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Thumbnail strip */}
+          <div className="flex gap-2 overflow-x-auto scrollbar-hide">
+            {gallery.map((g, i) => (
+              <button
+                key={i}
+                onClick={() => goGal(i)}
+                className={`relative flex-shrink-0 rounded-xl overflow-hidden transition-all duration-400 ${i === galIdx
+                  ? "w-24 h-16 ring-2 ring-[#C49A38] shadow-[0_0_15px_rgba(196,154,56,0.5)]"
+                  : "w-16 h-12 opacity-50 hover:opacity-80 hover:ring-1 hover:ring-[#C49A38]/50"
+                  }`}
+              >
+                <Image src={g.src} alt={g.label} fill sizes="96px" className="object-cover" />
+                {i !== galIdx && <div className="absolute inset-0 bg-[#1A1208]/40" />}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* ── CONTENT ───────────────────────────────────── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-28">
-        <div className="grid lg:grid-cols-5 gap-8 lg:gap-16 items-start">
+      {/* ══════════════════════════════════════
+          REGISTER YOUR INTEREST SECTION
+      ══════════════════════════════════════ */}
+      <div className="relative overflow-hidden">
 
-          {/* Left — contact info */}
+        {/* Background — warm cream with gold glow */}
+        <div className="absolute inset-0 bg-[#FDFBF7]" />
+        <div className="absolute inset-0 opacity-[0.12]"
+          style={{ backgroundImage: "radial-gradient(ellipse 70% 60% at 70% 50%, rgba(196,154,56,0.8) 0%, transparent 70%)" }}
+        />
+        {/* Subtle texture grid */}
+        <div className="absolute inset-0 opacity-[0.04]"
+          style={{ backgroundImage: "linear-gradient(rgba(196,154,56,.3) 1px, transparent 1px), linear-gradient(90deg, rgba(196,154,56,.3) 1px, transparent 1px)", backgroundSize: "60px 60px" }}
+        />
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#C49A38] to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C49A38]/30 to-transparent" />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
+
+          {/* ── TOP: Heading area (full width) ── */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="lg:col-span-2 flex flex-col gap-6"
+            className="mb-12 sm:mb-14"
           >
-            <div>
-              <div className="section-divider mb-5" />
-              <p className="text-white/60 font-sans font-light text-[15px] leading-relaxed mb-6 sm:mb-8 max-w-md">
-                Speak with our dedicated sales consultants to schedule a private viewing at our gallery in the heart of KL City Centre.
-              </p>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#C49A38]/40 bg-[#C49A38]/10 mb-7">
+              <div className="w-1.5 h-1.5 rounded-full bg-[#C49A38] animate-pulse" />
+              <span className="text-[10px] font-sans uppercase tracking-[0.4em] font-bold text-[#C49A38]">Priority Access</span>
             </div>
 
-            {/* Contact items */}
-            <div className="flex flex-col gap-3">
-              {contactInfo.map((c) => (
-                <div key={c.label} className="group bg-[#050505]/60 border border-white/5 hover:border-[#34d399]/30 transition-all duration-500 rounded-sm p-4 sm:p-5 flex items-start gap-5">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-sm bg-[#34d399]/5 border border-[#34d399]/20 flex items-center justify-center flex-shrink-0 group-hover:bg-[#34d399]/10 transition-colors">
-                    <c.icon className="w-4 h-4 sm:w-5 sm:h-5 text-[#34d399]" />
-                  </div>
-                  <div>
-                    <div className="text-[10px] sm:text-[11px] font-sans font-semibold uppercase tracking-[0.2em] text-[#34d399]/80 group-hover:text-[#34d399] transition-colors mb-1">{c.label}</div>
-                    {c.href ? (
-                      <a href={c.href} target={c.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="text-[13px] sm:text-[14px] font-sans font-medium text-white/80 hover:text-white transition-colors duration-200">
-                        {c.value}
-                      </a>
-                    ) : (
-                      <div className="text-[13px] sm:text-[14px] font-sans font-medium text-white/80">{c.value}</div>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-heading font-light text-[#333333] leading-tight mb-4">
+              Register Your <em className="text-[#C49A38] italic font-light">Interest</em>
+            </h2>
+            <div className="w-16 h-[2px] bg-gradient-to-r from-[#C49A38] to-transparent mb-8" />
 
-            {/* Socials */}
-            <div className="mt-2">
-              <div className="text-[10px] font-sans uppercase tracking-[0.3em] text-white/40 mb-3 font-semibold">Follow Us</div>
-              <div className="flex gap-2 sm:gap-3">
-                {socials.map((s) => (
-                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer"
-                    className="group w-10 h-10 rounded-sm bg-[#050505]/80 border border-white/10 flex items-center justify-center hover:border-[#34d399]/50 hover:bg-[#34d399]/10 transition-all duration-300"
-                  >
-                    <s.icon className="w-4 h-4 text-white/50 group-hover:text-[#34d399] transition-colors duration-300" />
-                  </a>
-                ))}
-                <a href="https://www.paviliondamansaraheightscondo.com" target="_blank" rel="noopener noreferrer"
-                  className="group flex items-center gap-2 px-4 h-10 rounded-sm bg-[#050505]/80 border border-white/10 text-[10px] uppercase font-sans tracking-[0.2em] font-semibold text-white/50 hover:text-[#34d399] hover:border-[#34d399]/50 hover:bg-[#34d399]/10 transition-all duration-300">
-                  <ExternalLink className="w-3.5 h-3.5" />Official Site
-                </a>
-              </div>
-            </div>
-
-            {/* WhatsApp button */}
-            <a href="https://api.whatsapp.com/send?phone=601115223700" target="_blank" rel="noopener noreferrer"
-              className="btn-emerald py-4 justify-center mt-2"
-            >
-              <MessageSquare className="w-4 h-4" />Chat on WhatsApp
-            </a>
+            <p className="text-[#555555] font-sans font-light text-[15px] leading-relaxed max-w-xl">
+              Be the first to access exclusive floor plans, pricing, and private viewing appointments.
+            </p>
           </motion.div>
 
-          {/* Right — form */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="lg:col-span-3 relative"
-          >
-            {/* Ambient Background Glow for the Form */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[#34d399]/10 blur-[120px] rounded-full pointer-events-none" />
-            <AnimatePresence mode="wait">
-              {submitted ? (
-                <motion.div
-                  key="success"
-                  initial={{ opacity: 0, filter: "blur(10px)", scale: 0.95 }}
-                  animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
-                  className="relative bg-[#020604]/80 border border-[#34d399]/30 rounded-3xl p-12 flex flex-col items-center text-center gap-6 shadow-[0_0_40px_rgba(0,0,0,0.8)] backdrop-blur-xl overflow-hidden"
-                >
-                  {/* Subtle top border glow */}
-                  <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#34d399]/50 to-transparent" />
+          {/* ── MIDDLE: Two equal columns side by side ── */}
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
 
-                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#34d399]/20 to-transparent border border-[#34d399]/40 flex items-center justify-center shadow-[0_0_20px_rgba(52,211,153,0.2)]">
-                    <CheckCircle className="w-10 h-10 text-[#34d399]" />
-                  </div>
-                  <div>
-                    <div className="text-3xl font-heading font-medium text-white mb-3">Priority Registration Secured</div>
-                    <div className="text-white/60 text-[14px] font-sans font-light leading-relaxed max-w-sm">
-                      Thank you for your interest. Our senior sales team will contact you shortly to coordinate your private viewing experience.
+            {/* LEFT — Contact info + socials */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+            >
+              <div className="flex items-center gap-4 mb-8">
+                <div className="w-12 h-[1px] bg-gradient-to-r from-[#C49A38]/80 to-transparent" />
+                <div className="text-[10px] font-sans uppercase tracking-[0.4em] text-[#C49A38] font-bold">Get In Touch</div>
+              </div>
+
+              {/* Contact tiles */}
+              <div className="flex flex-col gap-4">
+                {contactInfo.map((c) => (
+                  <div key={c.label} className="group flex items-center gap-4">
+                    <div className="w-10 h-10 rounded-2xl border border-[#C49A38]/30 bg-[#C49A38]/10 flex items-center justify-center shrink-0 group-hover:border-[#C49A38] group-hover:bg-[#C49A38]/20 transition-all duration-300">
+                      <c.icon className="w-4 h-4 text-[#C49A38]" strokeWidth={1.5} />
                     </div>
-                  </div>
-                  <a href="https://api.whatsapp.com/send?phone=601115223700" target="_blank" rel="noopener noreferrer" className="group relative w-full py-5 rounded-xl overflow-hidden bg-[#34d399] text-black font-sans text-[13px] uppercase tracking-[0.2em] font-bold transition-all duration-300 hover:shadow-[0_0_25px_rgba(52,211,153,0.4)] flex justify-center mt-2">
-                    <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-[100%] group-hover:translate-x-[100%] transition-transform duration-700" />
-                    <div className="relative flex items-center gap-2">
-                      <MessageSquare className="w-4 h-4" /> Reach Us on WhatsApp
-                    </div>
-                  </a>
-                  <button onClick={() => setSubmitted(false)} className="text-[10px] font-sans uppercase tracking-[0.2em] font-bold text-white/30 hover:text-white transition-colors mt-2">Submit another enquiry</button>
-                </motion.div>
-              ) : (
-                <motion.form
-                  key="form"
-                  onSubmit={handleSubmit}
-                  className="relative bg-[#020604]/80 border border-[#34d399]/30 rounded-3xl p-8 md:p-12 flex flex-col gap-8 shadow-[0_0_40px_rgba(0,0,0,0.8)] backdrop-blur-xl overflow-hidden"
-                  noValidate
-                >
-                  {/* Subtle top border glow */}
-                  <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#34d399]/50 to-transparent" />
-
-                  <div className="flex flex-col gap-2 mb-2">
-                    <div className="flex items-center gap-3">
-                      <div className="w-2 h-2 rounded-full bg-[#34d399] animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
-                      <div className="text-[10px] font-sans uppercase tracking-[0.4em] text-[#34d399] font-bold">Priority Access</div>
-                    </div>
-                    <h3 className="text-2xl sm:text-3xl font-heading font-medium text-white">Complete Your Registration</h3>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6">
-                    <InputField label="Salutation">
-                      <select value={form.salutation} onChange={(e) => set("salutation", e.target.value)} className={selectCls}>
-                        {["Mr", "Ms", "Mrs", "Dr", "Dato", "Tan Sri"].map((s) => <option key={s} value={s}>{s}</option>)}
-                      </select>
-                    </InputField>
-                    <InputField label="Full Name" required error={errors.name}>
-                      <input value={form.name} onChange={(e) => set("name", e.target.value)} placeholder="As per NRIC / Passport" className={inputCls + " sm:col-span-2"} />
-                    </InputField>
-                  </div>
-
-                  <div className="grid sm:grid-cols-2 gap-5 sm:gap-6">
-                    <InputField label="NRIC / Passport">
-                      <input value={form.nric} onChange={(e) => set("nric", e.target.value)} placeholder="e.g. 950101-07-1234" className={inputCls} />
-                    </InputField>
-                    <InputField label="Nationality">
-                      <select value={form.nationality} onChange={(e) => set("nationality", e.target.value)} className={selectCls}>
-                        {nationalities.map((n) => <option key={n} value={n}>{n}</option>)}
-                      </select>
-                    </InputField>
-                  </div>
-
-                  <div className="grid sm:grid-cols-2 gap-5 sm:gap-6">
-                    <InputField label="Email" required error={errors.email}>
-                      <input type="email" value={form.email} onChange={(e) => set("email", e.target.value)} placeholder="your@email.com" className={inputCls} />
-                    </InputField>
-                    <InputField label="Phone Number" required error={errors.phone}>
-                      <input value={form.phone} onChange={(e) => set("phone", e.target.value)} placeholder="+60 12-345 6789" className={inputCls} />
-                    </InputField>
-                  </div>
-
-                  <InputField label="Property Type Interest">
-                    <div className="flex gap-3">
-                      {["Residential", "Corporate", "Both"].map((t) => (
-                        <button key={t} type="button" onClick={() => set("propertyType", t)}
-                          className={`flex-1 py-4 rounded-xl text-[12px] font-sans uppercase tracking-[0.1em] font-bold border transition-all duration-300 ${form.propertyType === t ? "bg-[#34d399]/20 border-[#34d399] text-[#34d399] shadow-[0_0_20px_rgba(52,211,153,0.15)]" : "bg-[#0a0f0d] border-white/10 text-white/50 hover:border-white/30 hover:text-white hover:bg-white/[0.02]"}`}
-                        >{t}</button>
-                      ))}
-                    </div>
-                  </InputField>
-
-                  <div className="grid sm:grid-cols-2 gap-5 sm:gap-6">
-                    <InputField label="Unit Type" required error={errors.unitType}>
-                      <select value={form.unitType} onChange={(e) => set("unitType", e.target.value)} className={selectCls}>
-                        <option value="">Select unit type...</option>
-                        {unitTypes.map((u) => <option key={u} value={u}>{u}</option>)}
-                      </select>
-                    </InputField>
-                    <InputField label="Budget Range">
-                      <select value={form.budget} onChange={(e) => set("budget", e.target.value)} className={selectCls}>
-                        <option value="">Select range...</option>
-                        {budgetRanges.map((b) => <option key={b} value={b}>{b}</option>)}
-                      </select>
-                    </InputField>
-                  </div>
-
-                  <InputField label="How Did You Hear About Us">
-                    <select value={form.hearAbout} onChange={(e) => set("hearAbout", e.target.value)} className={selectCls}>
-                      <option value="">Select source...</option>
-                      {hearAboutUs.map((h) => <option key={h} value={h}>{h}</option>)}
-                    </select>
-                  </InputField>
-
-                  <InputField label="Message / Specific Requirements">
-                    <textarea
-                      value={form.message}
-                      onChange={(e) => set("message", e.target.value)}
-                      rows={3}
-                      placeholder="Tell us your preferred floor, view, move-in date or any other requirements..."
-                      className={inputCls + " resize-none"}
-                    />
-                  </InputField>
-
-                  {/* PDPA consent */}
-                  <div className="flex items-start gap-4 mt-2 group border border-white/5 p-4 rounded-xl bg-white/[0.02]">
-                    <button
-                      type="button"
-                      onClick={() => set("pdpa", !form.pdpa)}
-                      className={`mt-1 w-6 h-6 rounded-md border flex items-center justify-center flex-shrink-0 transition-all duration-300 ${form.pdpa ? "bg-[#34d399] border-[#34d399] shadow-[0_0_10px_rgba(52,211,153,0.5)]" : "bg-black border-white/30 hover:border-[#34d399]/60"}`}
-                    >
-                      {form.pdpa && <CheckCircle className="w-4 h-4 text-black" />}
-                    </button>
-                    <p className="text-[12px] font-sans font-light text-white/50 leading-relaxed">
-                      I consent to Pavilion Damansara Heights collecting, using and disclosing my personal data in accordance with their <a href="https://www.paviliondamansaraheightscondo.com" target="_blank" rel="noopener noreferrer" className="text-[#34d399] font-medium hover:underline transition-all">Privacy Policy</a> and Malaysia&apos;s PDPA 2010. <span className="text-[#34d399]">*</span>
-                    </p>
-                  </div>
-                  {errors.pdpa && <div className="flex items-center gap-1.5 text-red-400 text-[11px] -mt-3"><AlertCircle className="w-3 h-3" />{errors.pdpa}</div>}
-
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="group relative w-full py-5 rounded-xl overflow-hidden bg-[#34d399] text-black font-sans text-[13px] uppercase tracking-[0.2em] font-bold disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-300 hover:shadow-[0_0_25px_rgba(52,211,153,0.4)]"
-                  >
-                    <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-[100%] group-hover:translate-x-[100%] transition-transform duration-700" />
-                    <div className="relative flex items-center justify-center gap-2">
-                      {submitting ? (
-                        <>
-                          <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" strokeDasharray="60" strokeDashoffset="15" /></svg>
-                          Submitting…
-                        </>
+                    <div>
+                      <div className="text-[9px] font-sans uppercase tracking-[0.3em] text-[#C49A38] font-bold mb-0.5">{c.label}</div>
+                      {c.href ? (
+                        <a href={c.href} className="text-[13px] font-sans font-medium text-[#333333] hover:text-[#C49A38] transition-colors">{c.value}</a>
                       ) : (
-                        <><Send className="w-4 h-4" /> Secure Your Interest</>
+                        <div className="text-[13px] font-sans font-medium text-[#333333]">{c.value}</div>
                       )}
                     </div>
-                  </button>
-                </motion.form>
-              )}
-            </AnimatePresence>
-          </motion.div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Social + WhatsApp */}
+              <div className="flex items-center gap-3 mt-10">
+                {socials.map((s) => (
+                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer"
+                    className="w-10 h-10 rounded-full border border-[#C49A38]/25 flex items-center justify-center hover:border-[#C49A38] hover:bg-[#C49A38]/10 transition-all duration-300 group"
+                  >
+                    <s.icon className="w-4 h-4 text-[#888888] group-hover:text-[#C49A38] transition-colors" />
+                  </a>
+                ))}
+                <a href="https://api.whatsapp.com/send?phone=601115223700" target="_blank" rel="noopener noreferrer"
+                  className="ml-2 flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#C49A38] text-white text-[10px] font-sans font-bold uppercase tracking-[0.2em] hover:shadow-[0_0_20px_rgba(196,154,56,0.5)] hover:-translate-y-0.5 transition-all duration-300"
+                >
+                  <MessageSquare className="w-3.5 h-3.5" />
+                  WhatsApp Us
+                </a>
+              </div>
+            </motion.div>
+
+            {/* RIGHT — Form card (starts at same level) */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+            >
+              <AnimatePresence mode="wait">
+                {submitted ? (
+                  <motion.div
+                    key="success"
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="relative p-10 rounded-3xl bg-white border border-[#C49A38]/20 text-center overflow-hidden shadow-[0_20px_60px_rgba(196,154,56,0.1)]"
+                  >
+                    <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#C49A38] to-transparent" />
+                    <div className="w-20 h-20 rounded-full border-2 border-[#C49A38]/40 bg-[#C49A38]/10 flex items-center justify-center mx-auto mb-6">
+                      <CheckCircle className="w-10 h-10 text-[#C49A38]" />
+                    </div>
+                    <h3 className="text-2xl font-heading font-light text-[#333333] mb-3">Interest Registered</h3>
+                    <p className="text-[#555555] text-[14px] font-sans font-light leading-relaxed mb-8">
+                      Our senior sales consultant will be in touch shortly to arrange your private viewing.
+                    </p>
+                    <button
+                      onClick={() => setSubmitted(false)}
+                      className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#C49A38] hover:text-[#A67C2E] transition-colors"
+                    >
+                      Submit another enquiry
+                    </button>
+                  </motion.div>
+                ) : (
+                  <motion.form
+                    key="form"
+                    onSubmit={handleSubmit}
+                    noValidate
+                    className="relative p-8 sm:p-10 rounded-3xl bg-white border border-[#C49A38]/20 overflow-hidden flex flex-col gap-5 shadow-[0_20px_60px_rgba(196,154,56,0.08)]"
+                  >
+                    {/* Top gold bar */}
+                    <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#C49A38] to-transparent" />
+                    {/* Corner accents */}
+                    <div className="absolute top-0 left-0 w-12 h-[2px] bg-[#C49A38]" />
+                    <div className="absolute top-0 left-0 w-[2px] h-12 bg-[#C49A38]" />
+                    <div className="absolute bottom-0 right-0 w-12 h-[2px] bg-[#C49A38]/40" />
+                    <div className="absolute bottom-0 right-0 w-[2px] h-12 bg-[#C49A38]/40" />
+
+                    {/* Header */}
+                    <div className="mb-2">
+                      <div className="text-[9px] font-sans uppercase tracking-[0.4em] text-[#C49A38] font-bold mb-3">Complete Your Registration</div>
+                      <h3 className="text-2xl sm:text-3xl font-heading font-light text-[#333333] leading-tight">
+                        Secure Your <em className="text-[#C49A38] italic">Priority Access</em>
+                      </h3>
+                    </div>
+
+                    {/* Name */}
+                    <div className="flex flex-col gap-1.5">
+                      <label className="text-[10px] font-sans font-bold text-[#555555] uppercase tracking-[0.2em]">
+                        Full Name <span className="text-[#C49A38]">*</span>
+                      </label>
+                      <input
+                        value={form.name}
+                        onChange={e => set("name", e.target.value)}
+                        placeholder="Your name"
+                        className={inputCls}
+                      />
+                      {errors.name && <span className="text-red-400 text-[11px]">{errors.name}</span>}
+                    </div>
+
+                    {/* Email */}
+                    <div className="flex flex-col gap-1.5">
+                      <label className="text-[10px] font-sans font-bold text-[#555555] uppercase tracking-[0.2em]">
+                        Email Address <span className="text-[#C49A38]">*</span>
+                      </label>
+                      <input
+                        type="email"
+                        value={form.email}
+                        onChange={e => set("email", e.target.value)}
+                        placeholder="your@email.com"
+                        className={inputCls}
+                      />
+                      {errors.email && <span className="text-red-400 text-[11px]">{errors.email}</span>}
+                    </div>
+
+                    {/* Message */}
+                    <div className="flex flex-col gap-1.5">
+                      <label className="text-[10px] font-sans font-bold text-[#555555] uppercase tracking-[0.2em]">
+                        Message <span className="text-[#C49A38]">*</span>
+                      </label>
+                      <textarea
+                        value={form.message}
+                        onChange={e => set("message", e.target.value)}
+                        rows={4}
+                        placeholder="Tell us your preferred unit type, move-in date, or any questions…"
+                        className={inputCls + " resize-none"}
+                      />
+                      {errors.message && <span className="text-red-400 text-[11px]">{errors.message}</span>}
+                    </div>
+
+                    {/* Submit */}
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="relative group w-full py-4 rounded-2xl bg-[#C49A38] text-black font-sans font-bold text-[11px] uppercase tracking-[0.25em] disabled:opacity-60 hover:shadow-[0_0_30px_rgba(196,154,56,0.5)] hover:-translate-y-0.5 transition-all duration-300 overflow-hidden"
+                    >
+                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 group-hover:opacity-100 -translate-x-full group-hover:translate-x-full transition-all duration-700" />
+                      <div className="relative flex items-center justify-center gap-2">
+                        {submitting ? (
+                          <>
+                            <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" strokeDasharray="60" strokeDashoffset="15" /></svg>
+                            Sending…
+                          </>
+                        ) : (
+                          <><Send className="w-4 h-4" /> Register My Interest</>
+                        )}
+                      </div>
+                    </button>
+
+                  </motion.form>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          </div>
         </div>
       </div>
 
-      {/* ── FOOTER ────────────────────────────────────── */}
-      <footer className="relative mt-32 border-t border-[#34d399]/30 bg-[#020503] pt-16 sm:pt-24 pb-8 shadow-[0_-20px_40px_rgba(52,211,153,0.05)]">
-        {/* Top Glow Accent */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 max-w-2xl h-[1px] bg-gradient-to-r from-transparent via-[#34d399] to-transparent shadow-[0_0_20px_rgba(52,211,153,0.8)]" />
+      {/* ══════════════════════════════════════
+          FOOTER
+      ══════════════════════════════════════ */}
+      <footer className="relative bg-[#F5F0E1] overflow-hidden">
+        {/* Subtle gold radial glow */}
+        <div className="absolute inset-0 opacity-[0.08]"
+          style={{ backgroundImage: "radial-gradient(ellipse 50% 60% at 15% 30%, rgba(196,154,56,0.8) 0%, transparent 70%)" }}
+        />
+        {/* Gold accent top */}
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#C49A38] to-transparent" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-col lg:flex-row gap-12 lg:gap-0">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20 pb-8">
+          <div className="flex flex-col lg:flex-row gap-12">
 
-            {/* Column 1: Brand */}
+            {/* Brand */}
             <div className="lg:w-2/5 flex flex-col pr-0 lg:pr-12">
-              <div className="text-3xl sm:text-4xl font-heading font-medium tracking-wide text-white mb-4">
-                PAVILION <span className="text-[#34d399] italic font-light drop-shadow-[0_0_10px_rgba(52,211,153,0.5)]">Damansara</span>
+              <div className="text-3xl sm:text-4xl font-heading font-medium tracking-wide text-[#333333] mb-4">
+                PAVILION <span className="text-[#C49A38] italic font-light">Damansara</span>
               </div>
-              <div className="w-12 h-[1px] bg-[#34d399] mb-6 shadow-[0_0_5px_rgba(52,211,153,0.8)]" />
-              <div className="flex items-center gap-2 text-[10px] font-sans uppercase tracking-[0.4em] text-white/50 mb-6 font-semibold">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#34d399] animate-pulse" />
+              <div className="w-12 h-[1px] bg-[#C49A38] mb-6" />
+              <div className="flex items-center gap-2 text-[10px] font-sans uppercase tracking-[0.4em] text-[#C49A38] mb-5 font-semibold">
+                <div className="w-1.5 h-1.5 rounded-full bg-[#C49A38] animate-pulse" />
                 Kuala Lumpur
               </div>
-              <p className="text-[13px] font-sans font-light text-white/60 leading-relaxed max-w-sm">
-                1,314 luxury freehold residences across 3 premium towers atop the 1 million sq.ft. Pavilion Lifestyle Mall. The definitive Beverly Hills of Kuala Lumpur.
+              <p className="text-[13px] font-sans font-light text-[#555555] leading-relaxed max-w-sm">
+                1,314 luxury freehold residences across 3 premium towers atop the 1 million sq.ft. Pavilion Lifestyle Mall.
               </p>
               <div className="mt-8 flex gap-3">
                 {socials.map((s) => (
                   <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-full border border-[#34d399]/30 flex items-center justify-center hover:border-[#34d399] hover:bg-[#34d399]/10 hover:shadow-[0_0_15px_rgba(52,211,153,0.2)] transition-all duration-300 group"
+                    className="w-10 h-10 rounded-full border border-[#C49A38]/30 flex items-center justify-center hover:border-[#C49A38] hover:bg-[#C49A38]/10 transition-all duration-300 group"
                   >
-                    <s.icon className="w-4 h-4 text-[#34d399]/70 group-hover:text-[#34d399] transition-colors" />
+                    <s.icon className="w-4 h-4 text-[#C49A38]/70 group-hover:text-[#C49A38] transition-colors" />
                   </a>
                 ))}
               </div>
             </div>
 
-            {/* Vertical Separator 1 (Desktop Only) */}
-            <div className="hidden lg:block w-[1px] bg-gradient-to-b from-transparent via-[#34d399]/20 to-transparent" />
-            <div className="block lg:hidden h-[1px] w-full bg-gradient-to-r from-transparent via-[#34d399]/20 to-transparent" />
+            {/* Separator */}
+            <div className="hidden lg:block w-[1px] bg-gradient-to-b from-transparent via-[#C49A38]/25 to-transparent" />
 
-            {/* Column 2: Quick Links */}
+            {/* Quick links */}
             <div className="lg:w-1/4 flex flex-col px-0 lg:px-12">
-              <h4 className="text-[10px] font-sans uppercase tracking-[0.3em] text-[#34d399] font-bold mb-8 flex items-center gap-2">
+              <h4 className="text-[10px] font-sans uppercase tracking-[0.3em] text-[#C49A38] font-bold mb-7 flex items-center gap-2">
                 <Globe className="w-3 h-3" /> Navigation
               </h4>
               <ul className="flex flex-col gap-4">
                 {quickLinks.map((l) => (
                   <li key={l.label}>
-                    <a href={l.href} className="group flex items-center gap-3 text-[13px] font-sans font-light text-white/60 transition-colors duration-300 hover:text-white">
-                      <div className="w-1.5 h-1.5 border border-[#34d399]/50 rotate-45 group-hover:bg-[#34d399] group-hover:border-[#34d399] group-hover:shadow-[0_0_8px_rgba(52,211,153,0.8)] transition-all duration-300" />
+                    <a href={l.href} className="group flex items-center gap-3 text-[13px] font-sans font-light text-[#555555] hover:text-[#333333] transition-colors duration-300">
+                      <div className="w-1.5 h-1.5 border border-[#C49A38]/50 rotate-45 group-hover:bg-[#C49A38] group-hover:border-[#C49A38] transition-all duration-300" />
                       {l.label}
                     </a>
                   </li>
@@ -475,67 +453,61 @@ export default function Contact() {
               </ul>
             </div>
 
-            {/* Vertical Separator 2 (Desktop Only) */}
-            <div className="hidden lg:block w-[1px] bg-gradient-to-b from-transparent via-[#34d399]/20 to-transparent" />
-            <div className="block lg:hidden h-[1px] w-full bg-gradient-to-r from-transparent via-[#34d399]/20 to-transparent" />
+            {/* Separator */}
+            <div className="hidden lg:block w-[1px] bg-gradient-to-b from-transparent via-[#C49A38]/25 to-transparent" />
 
-            {/* Column 3: Contact Details */}
+            {/* Contact */}
             <div className="lg:w-1/3 flex flex-col pl-0 lg:pl-12">
-              <h4 className="text-[10px] font-sans uppercase tracking-[0.3em] text-[#34d399] font-bold mb-8 flex items-center gap-2">
+              <h4 className="text-[10px] font-sans uppercase tracking-[0.3em] text-[#C49A38] font-bold mb-7 flex items-center gap-2">
                 <MapPin className="w-3 h-3" /> Connect With Us
               </h4>
-              <div className="flex flex-col gap-6">
-                <a href="tel:+601115223700" className="group flex items-center gap-4 text-white/60 hover:text-white transition-colors">
-                  <div className="w-10 h-10 rounded-lg bg-[#0a0f0d] border border-[#34d399]/30 flex items-center justify-center group-hover:border-[#34d399] group-hover:shadow-[0_0_15px_rgba(52,211,153,0.15)] transition-all duration-300">
-                    <Phone className="w-4 h-4 text-[#34d399]" />
+              <div className="flex flex-col gap-5">
+                <a href="tel:+601115223700" className="group flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-xl border border-[#C49A38]/25 bg-[#C49A38]/10 flex items-center justify-center group-hover:border-[#C49A38] group-hover:bg-[#C49A38]/20 transition-all">
+                    <Phone className="w-4 h-4 text-[#C49A38]" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[9px] font-sans uppercase tracking-[0.2em] text-[#34d399]/80 font-semibold">Sales Line</span>
-                    <span className="text-[14px] font-sans font-medium tracking-wide">+6011-1522 3700</span>
+                    <span className="text-[9px] font-sans uppercase tracking-[0.2em] text-[#C49A38] font-semibold">Sales Line</span>
+                    <span className="text-[14px] font-sans font-semibold text-[#333333] tracking-wide">+6011-1522 3700</span>
                   </div>
                 </a>
-
-                <a href="https://api.whatsapp.com/send?phone=601115223700" target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 text-white/60 hover:text-white transition-colors">
-                  <div className="w-10 h-10 rounded-lg bg-[#0a0f0d] border border-[#34d399]/30 flex items-center justify-center group-hover:border-[#34d399] group-hover:shadow-[0_0_15px_rgba(52,211,153,0.15)] transition-all duration-300">
-                    <MessageSquare className="w-4 h-4 text-[#34d399]" />
+                <a href="https://api.whatsapp.com/send?phone=601115223700" target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-xl border border-[#C49A38]/25 bg-[#C49A38]/10 flex items-center justify-center group-hover:border-[#C49A38] group-hover:bg-[#C49A38]/20 transition-all">
+                    <MessageSquare className="w-4 h-4 text-[#C49A38]" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-[9px] font-sans uppercase tracking-[0.2em] text-[#34d399]/80 font-semibold">WhatsApp</span>
-                    <span className="text-[14px] font-sans font-medium tracking-wide">+6011 2880 8088</span>
+                    <span className="text-[9px] font-sans uppercase tracking-[0.2em] text-[#C49A38] font-semibold">WhatsApp</span>
+                    <span className="text-[14px] font-sans font-semibold text-[#333333] tracking-wide">+6011 2880 8088</span>
                   </div>
                 </a>
-
-                <div className="group flex items-start gap-4 text-white/60 pt-2">
-                  <div className="w-10 h-10 rounded-lg bg-transparent border border-white/10 flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-4 h-4 text-white/40" />
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-xl border border-[#C49A38]/20 flex items-center justify-center shrink-0">
+                    <MapPin className="w-4 h-4 text-[#C49A38]/60" />
                   </div>
-                  <p className="text-[12px] font-sans font-light leading-relaxed max-w-[200px]">
+                  <p className="text-[12px] font-sans font-light text-[#555555] leading-relaxed max-w-[200px] mt-1">
                     Jalan Damansara, Damansara Heights,<br />50490 Kuala Lumpur
                   </p>
                 </div>
               </div>
             </div>
-
           </div>
 
-          {/* Horizontal Separator */}
-          <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#34d399]/20 to-transparent my-12" />
+          <div className="w-full h-px bg-gradient-to-r from-transparent via-[#C49A38]/30 to-transparent my-10" />
 
-          {/* Bottom Bar */}
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-6 pb-4">
-            <div className="flex flex-col gap-2 text-center sm:text-left">
-              <span className="text-[10px] font-sans font-bold uppercase tracking-[0.2em] text-white/50">
-                Developer: Impian Ekspresi Sdn Bhd <span className="text-[#34d399]/70">(Pavilion Group)</span>
+          {/* Bottom bar */}
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pb-2">
+            <div className="flex flex-col gap-1 text-center sm:text-left">
+              <span className="text-[10px] font-sans font-bold uppercase tracking-[0.2em] text-[#555555]">
+                Developer: Impian Ekspresi Sdn Bhd <span className="text-[#C49A38]">(Pavilion Group)</span>
               </span>
-              <span className="text-[10px] font-sans font-light tracking-wide text-white/30">
+              <span className="text-[10px] font-sans font-light text-[#888888]">
                 © {new Date().getFullYear()} Pavilion Damansara Heights. All rights reserved.
               </span>
             </div>
-            <div className="text-[9px] font-sans font-light tracking-wide text-white/30 text-center sm:text-right max-w-[280px] leading-relaxed">
-              Renders and information are indicative only. All data subject to change without notice. PDPA 2010 compliant.
+            <div className="text-[9px] font-sans font-light text-[#888888] text-center sm:text-right max-w-[260px] leading-relaxed">
+              Renders indicative only. All data subject to change. PDPA 2010 compliant.
             </div>
           </div>
-
         </div>
       </footer>
     </section>

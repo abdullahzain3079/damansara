@@ -4,75 +4,46 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import {
-  Sparkles, Car, Eye, Building2, ConciergeBell, CheckCircle,
-  Star, Shield, ChevronLeft, ChevronRight, Anchor, Home,
+  ConciergeBell, Anchor, Building2,
+  Shield, Car, Eye, Star, Home, MessageSquare,
 } from "lucide-react";
 
 const bgSlides = [
-  { src: "/page_18_img_1.jpeg", label: "Grand Entrance Lobby" },
-  { src: "/page_9_img_1.jpeg", label: "L67 Infinity Sky Pool" },
-  { src: "/page_10_img_2.jpeg", label: "L66 Sky Garden & Lounge" },
-  { src: "/page_4_img_3.jpeg", label: "Facade - Jalan Damansara Heights" },
-  { src: "/page_15_img_3.jpeg", label: "Residence Interior" },
-  { src: "/page_15_img_5.jpeg", label: "Premium Suite" },
+  "/pdh/(feb_2026)_pdh_rc_ro_p3_img4.jpeg",
+  "/pdh/ct10_e-broucher__p6_img1.jpeg",
+  "/pdh/pdh_overview_(luxury_p6_img1.jpeg",
+  "/pdh/pdh_overview_(luxury_p7_img1.jpeg",
+  "/pdh/ct10_e-broucher__p3_img1.jpeg",
 ];
 
-// OFFICIAL CONCIERGE SERVICES
-const officialServices = [
-  {
-    icon: ConciergeBell, // Replaced Sparkles
-    title: "Housekeeping & Cleaning",
-    subtitle: "Official Service",
-    desc: "Professional housekeeping tailored to your schedule, ensuring your residence remains pristine and welcoming.",
-    color: "#6ee7b7",
-    glow: "rgba(110,231,183,0.22)",
-  },
-  {
-    icon: Anchor,
-    title: "Limousine, Private Jet & Yacht",
-    subtitle: "Official Service",
-    desc: "Bespoke travel arrangements including luxury chauffeur transfers, aviation bookings, and yacht coordination.",
-    color: "#7dd3fc",
-    glow: "rgba(125,211,252,0.22)",
-  },
-  {
-    icon: Building2,
-    title: "Property Management & Viewing",
-    subtitle: "Official Service",
-    desc: "Comprehensive management covering maintenance, yield optimization, and exclusive private showflat viewings.",
-    color: "#34d399",
-    glow: "rgba(52, 211, 153,0.28)",
-  },
-];
-
-const extraServices = [
-  { icon: ConciergeBell, title: "24/7 Concierge Desk", desc: "Round-the-clock personal concierge - restaurant reservations, event tickets and exclusive access." },
-  { icon: Shield, title: "Multi-Tier Security", desc: "Advanced CCTV, card-access and on-site security personnel providing absolute resident safety." },
-  { icon: Home, title: "Semi-Furnished Units", desc: "Every residence is delivered semi-furnished with premium fittings, ready for your personal touch." },
-  { icon: Car, title: "Valet & Drop-off", desc: "Designer drop-off portico with dedicated valet parking for residents and guests." },
-  { icon: Eye, title: "Private Viewings", desc: "After-hours showflat viewings arranged by appointment through the dedicated concierge team." },
-  { icon: Star, title: "Pavilion Mall Link", desc: "Seamless connection to Pavilion Lifestyle Mall - over 1 million sq.ft. of retail." },
-];
-
-// Project facts verified from PDH
-const projectFacts = [
-  { label: "Developer", value: "Impian Ekspresi Sdn Bhd", sub: "Under Pavilion Group" },
-  { label: "Tenure", value: "Freehold", sub: "Fully secure holding" },
-  { label: "Completion", value: "Phase 1: 2025", sub: "Phase 2 in 2026" },
-  { label: "Components", value: "Integrated Hub", sub: "Residences, Corporate, Mall" },
+const services = [
+  { icon: ConciergeBell, title: "Housekeeping", tag: "Daily · Weekly" },
+  { icon: Anchor, title: "Limousine & Jets", tag: "On Demand" },
+  { icon: Building2, title: "Property Management", tag: "Full Service" },
+  { icon: Shield, title: "24/7 Security", tag: "Multi-Tier" },
+  { icon: Car, title: "Valet & Drop-off", tag: "Designer Portico" },
+  { icon: Eye, title: "Private Viewings", tag: "By Appointment" },
+  { icon: Star, title: "Pavilion Mall Link", tag: "1M+ sq.ft." },
+  { icon: Home, title: "Semi-Furnished Units", tag: "Premium Fittings" },
 ];
 
 const stats = [
-  { value: "1,314", label: "Luxury Residences" },
-  { value: "9", label: "Corporate Towers" },
-  { value: "1M+", label: "sq.ft. Retail Mall" },
-  { value: "15.9", label: "Acres Total Area" },
+  { value: "1,314", label: "Residences" },
+  { value: "9", label: "Corp Towers" },
+  { value: "1M+", label: "sq.ft. Mall" },
+  { value: "15.9", label: "Acres Total" },
+];
+
+const facts = [
+  { label: "Developer", value: "Impian Ekspresi Sdn Bhd" },
+  { label: "Tenure", value: "Freehold" },
+  { label: "Completion", value: "Phase 1: 2025" },
+  { label: "Status", value: "Integrated Hub" },
 ];
 
 export default function Concierge() {
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [activeExtra, setActiveExtra] = useState<number | null>(null);
 
   useEffect(() => {
     if (paused) return;
@@ -80,242 +51,227 @@ export default function Concierge() {
     return () => clearInterval(t);
   }, [paused]);
 
-  const goTo = (i: number) => { setCurrent(i); setPaused(true); setTimeout(() => setPaused(false), 9000); };
-  const prev = () => goTo((current - 1 + bgSlides.length) % bgSlides.length);
-  const next = () => goTo((current + 1) % bgSlides.length);
-
   return (
-    <section id="concierge" className="relative min-h-screen overflow-hidden bg-[#040906]">
+    <section id="concierge" className="relative overflow-hidden min-h-screen">
 
-      {/* BG Slider */}
-      {bgSlides.map((s, i) => (
+      {/* ── Full-bleed background slider ── */}
+      {bgSlides.map((src, i) => (
         <motion.div
           key={i}
           className="absolute inset-0"
           animate={{ opacity: i === current ? 1 : 0 }}
           transition={{ duration: 2, ease: "easeInOut" }}
         >
-          <Image
-            src={s.src}
-            alt={s.label}
-            fill
-            sizes="100vw"
-            priority={i === 0}
-            className="object-cover kb-zoom-bg"
-            style={{ filter: "brightness(0.35) saturate(0.8)" }}
-          />
+          <Image src={src} alt="" fill sizes="100vw" priority={i === 0} className="object-cover" />
         </motion.div>
       ))}
-      {/* Overlays */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/98 via-black/78 to-black/35" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/55" />
-      <div
-        className="absolute inset-0 opacity-[0.025]"
-        style={{ backgroundImage: "radial-gradient(ellipse 60% 50% at 70% 50%, rgba(52, 211, 153,1) 0%, transparent 70%)" }}
-      />
 
-      {/* BG Controls */}
-      <div className="absolute bottom-4 sm:bottom-10 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-6 flex flex-col items-center sm:items-end gap-2 z-20">
-        <div className="flex items-center gap-2">
-          <button onClick={prev} className="slider-arrow w-9 h-9"><ChevronLeft className="w-3.5 h-3.5" /></button>
-          <div className="flex gap-1.5">
-            {bgSlides.map((_, i) => (
-              <button key={i} onClick={() => goTo(i)} className={`slider-dot ${i === current ? "active" : ""}`} />
-            ))}
-          </div>
-          <button onClick={next} className="slider-arrow w-9 h-9"><ChevronRight className="w-3.5 h-3.5" /></button>
-        </div>
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={current}
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            className="text-[10px] text-white/30 italic text-right"
-          >
-            {bgSlides[current].label}
-          </motion.div>
-        </AnimatePresence>
+      {/* ── Overlays — warm umber, slightly lighter so bg shows + text pops ── */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#1A1208]/90 via-[#1A1208]/70 to-[#1A1208]/35" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#1A1208]/80 via-transparent to-[#1A1208]/45" />
+      {/* Subtle gold radial glow */}
+      <div className="absolute inset-0 opacity-[0.08]"
+        style={{ backgroundImage: "radial-gradient(ellipse 60% 60% at 60% 50%, rgba(196,154,56,1) 0%, transparent 70%)" }}
+      />
+      {/* Gold accent lines */}
+      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#C49A38] to-transparent opacity-90" />
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C49A38]/50 to-transparent" />
+
+      {/* Slide dots bottom right */}
+      <div className="absolute bottom-8 right-6 flex gap-1.5 z-20">
+        {bgSlides.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => { setCurrent(i); setPaused(true); setTimeout(() => setPaused(false), 9000); }}
+            className={`rounded-full transition-all duration-500 ${i === current ? "bg-[#C49A38] w-6 h-2 shadow-[0_0_10px_rgba(196,154,56,0.7)]" : "bg-white/25 hover:bg-[#C49A38]/60 w-2 h-2"}`}
+          />
+        ))}
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 pt-16 pb-32 sm:pt-28 sm:pb-32">
+      {/* ── Content ── */}
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-16 sm:py-24 min-h-screen flex flex-col justify-center">
 
-        {/* Header HUD */}
-        <div className="mb-14 flex flex-col items-center text-center">
+        {/* Header — centered, minimal */}
+        <div className="text-center mb-14">
           <motion.div
-            initial={{ opacity: 0, y: -18, scale: 0.95 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            initial={{ opacity: 0, y: -12 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#34d399]/30 bg-[#34d399]/10 text-[#34d399] font-sans text-[10px] uppercase tracking-[0.4em] font-bold mb-6 shadow-[0_0_15px_rgba(52,211,153,0.15)] backdrop-blur-md"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#C49A38]/40 bg-[#C49A38]/10 text-[#C49A38] font-sans text-[10px] uppercase tracking-[0.45em] font-bold mb-6 backdrop-blur-sm"
           >
-            <div className="w-1.5 h-1.5 rounded-full bg-[#34d399] animate-pulse" />
-            Pavilion Group &middot; White-Glove Living
+            <div className="w-1.5 h-1.5 rounded-full bg-[#C49A38] animate-pulse" />
+            Pavilion Group · White-Glove Living
           </motion.div>
           <motion.h2
-            initial={{ opacity: 0, filter: "blur(10px)", y: 20 }}
-            whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-            className="text-4xl sm:text-5xl md:text-7xl font-heading font-light text-white leading-tight drop-shadow-2xl"
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            className="text-4xl sm:text-6xl md:text-7xl font-heading font-light text-white leading-tight drop-shadow-2xl"
           >
-            Bespoke <em className="italic font-light text-white/90">Lifestyle</em>
+            Bespoke <em className="text-[#C49A38] italic font-light">Lifestyle</em>
           </motion.h2>
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
-            className="text-white/60 font-sans font-light text-sm sm:text-[15px] leading-relaxed max-w-2xl mt-6 mx-auto"
-          >
-            Pavilion Damansara Heights, developed by <strong className="text-[#34d399] font-semibold">Impian Ekspresi Sdn Bhd</strong>,
-            delivers an unrivalled suite of bespoke concierge services for residents who expect nothing less than extraordinary.
-          </motion.p>
         </div>
 
-        {/* Floating HUD Grid */}
-        <div className="grid lg:grid-cols-12 gap-6 lg:gap-10">
+        {/* ── 3-column grid ── */}
+        <div className="grid lg:grid-cols-3 gap-6">
 
-          {/* Left Column - Services */}
-          <div className="lg:col-span-7 flex flex-col gap-8">
-            {/* Primary Services Block */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="relative p-6 sm:p-8 rounded-2xl bg-[#080d0a]/90 border border-[#34d399]/40 backdrop-blur-xl shadow-2xl overflow-hidden group hover:border-[#34d399]/80 transition-colors duration-500"
-            >
-              <div className="absolute top-0 left-0 w-24 h-[1px] bg-gradient-to-r from-[#34d399] to-transparent" />
-              <div className="absolute top-0 right-0 w-16 h-16 border-t border-r border-[#34d399]/60 rounded-tr-2xl opacity-50 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+          {/* COL 1 — Services grid */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="relative p-7 rounded-3xl bg-white/[0.13] border border-white/25 backdrop-blur-md shadow-[0_8px_40px_rgba(0,0,0,0.25)] overflow-hidden"
+          >
+            {/* Corner gold brackets */}
+            <div className="absolute top-0 left-0 w-10 h-[2px] bg-[#C49A38]" />
+            <div className="absolute top-0 left-0 w-[2px] h-10 bg-[#C49A38]" />
 
-              <div className="text-[9px] font-sans uppercase tracking-[0.4em] text-[#34d399] font-bold mb-6 flex items-center gap-2">
-                Official Pavilion Services
-              </div>
+            <div className="text-[9px] font-sans uppercase tracking-[0.4em] text-[#C49A38] font-bold mb-6 flex items-center gap-2">
+              <ConciergeBell className="w-3.5 h-3.5" />
+              Concierge Services
+            </div>
 
-              <div className="flex flex-col gap-4">
-                {officialServices.map((svc, i) => (
-                  <div key={svc.title} className="group relative overflow-hidden rounded-xl bg-black border border-white/5 hover:border-[#34d399]/40 hover:bg-white/[0.02] transition-all duration-500 p-5 flex items-start gap-5 cursor-default">
-                    {/* Hover Glow Background */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-[#34d399]/0 via-[#34d399]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-
-                    <div className="relative z-10 w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0 bg-gradient-to-br from-white/5 to-transparent border border-white/10 group-hover:border-[#34d399]/50 transition-all duration-500 shadow-[0_0_15px_rgba(0,0,0,0.5)] group-hover:shadow-[0_0_20px_rgba(52,211,153,0.2)]">
-                      <svc.icon className="w-5 h-5 text-white/50 group-hover:text-[#34d399] transition-colors duration-500" strokeWidth={1.5} />
-                    </div>
-
-                    <div className="relative z-10 flex-1">
-                      <div className="flex items-center gap-3 mb-1">
-                        <span className="text-[15px] sm:text-[16px] font-heading font-medium tracking-wide text-white group-hover:text-[#34d399] transition-colors">{svc.title}</span>
-                      </div>
-                      <p className="text-[13px] font-sans font-light text-white/70 group-hover:text-white/90 leading-relaxed transition-colors">{svc.desc}</p>
-                    </div>
+            <div className="grid grid-cols-2 gap-3">
+              {services.map((s, i) => (
+                <motion.div
+                  key={s.title}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.06 }}
+                  className="group flex flex-col gap-2 p-3.5 rounded-2xl border border-white/15 bg-white/8 hover:border-[#C49A38]/60 hover:bg-[#C49A38]/15 transition-all duration-400 cursor-default"
+                >
+                  <s.icon className="w-5 h-5 text-[#C49A38] group-hover:text-[#C49A38] transition-colors" strokeWidth={1.5} />
+                  <div>
+                    <div className="text-[12px] font-sans font-bold text-white group-hover:text-white transition-colors leading-tight">{s.title}</div>
+                    <div className="text-[10px] font-sans text-[#C49A38] group-hover:text-[#C49A38] mt-0.5 tracking-wide transition-colors font-semibold">{s.tag}</div>
                   </div>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Extra Services Grid */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
-            >
-              {extraServices.map((svc, i) => (
-                <div key={svc.title} className="group relative p-5 rounded-xl border border-[#34d399]/20 bg-[#0a0f0d] hover:border-[#34d399]/60 hover:bg-[#34d399]/10 transition-all duration-500 cursor-default flex flex-col items-center text-center shadow-md hover:shadow-[0_0_15px_rgba(52,211,153,0.15)]">
-                  <svc.icon className="w-7 h-7 text-[#34d399]/60 group-hover:text-[#34d399] mb-3 transition-colors duration-500" strokeWidth={1.5} />
-                  <div className="text-[12px] font-sans uppercase tracking-[0.1em] font-medium text-white/90 group-hover:text-white mb-2">{svc.title}</div>
-                  <div className="text-[11px] font-sans font-light text-white/60 group-hover:text-white/80 leading-relaxed">{svc.desc}</div>
-                </div>
+                </motion.div>
               ))}
-            </motion.div>
-          </div>
+            </div>
+          </motion.div>
 
-          {/* Right Column - Data & CTAs Phase */}
-          <div className="lg:col-span-5 flex flex-col gap-6 lg:gap-8">
+          {/* COL 2 — Stats + facts */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+            className="flex flex-col gap-5"
+          >
+            {/* Stats grid — solid gold card */}
+            <div className="relative p-7 rounded-3xl bg-[#C49A38] shadow-[0_10px_40px_rgba(196,154,56,0.4)] overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent" />
+              <div className="absolute top-0 left-[-100%] w-1/2 h-full bg-gradient-to-r from-transparent via-white/25 to-transparent animate-[shine-sweep_5s_ease-in-out_infinite]" />
+              <div className="relative z-10">
+                <div className="text-[9px] font-sans uppercase tracking-[0.4em] font-bold text-black/50 mb-5">Project at a Glance</div>
+                <div className="grid grid-cols-2 gap-5">
+                  {stats.map((s) => (
+                    <div key={s.label} className="flex flex-col border-l-2 border-black/15 pl-3">
+                      <span className="text-3xl font-heading font-normal text-black leading-none mb-1">{s.value}</span>
+                      <span className="text-[8px] font-sans uppercase tracking-[0.2em] text-black/55 font-bold">{s.label}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
 
-            {/* Core Project Data HUD */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="relative p-6 sm:p-8 rounded-2xl bg-[#080d0a]/90 border border-[#34d399]/40 backdrop-blur-xl shadow-2xl overflow-hidden group hover:border-[#34d399]/80 transition-colors duration-500"
-            >
-              <div className="absolute top-0 right-0 w-16 h-16 border-t border-r border-[#34d399]/60 rounded-tr-2xl opacity-50 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+            {/* Facts — glassmorphism */}
+            <div className="flex-1 relative p-7 rounded-3xl bg-white/[0.15] border border-white/30 backdrop-blur-md overflow-hidden">
+              <div className="absolute bottom-0 right-0 w-10 h-[2px] bg-[#C49A38]" />
+              <div className="absolute bottom-0 right-0 w-[2px] h-10 bg-[#C49A38]" />
 
-              <div className="text-[9px] font-sans uppercase tracking-[0.4em] text-[#34d399] font-bold mb-6 flex items-center gap-2">
-                <Building2 className="w-3 h-3" /> Core Statistics
+              <div className="text-[10px] font-sans uppercase tracking-[0.4em] text-[#C49A38] font-bold mb-5 flex items-center gap-2">
+                <Building2 className="w-3.5 h-3.5" />
+                Project Details
               </div>
 
-              {/* Minimal Stats Strip */}
-              <div className="grid grid-cols-2 gap-4 mb-8">
-                {stats.map((s) => (
-                  <div key={s.label} className="flex flex-col border-l border-white/10 pl-3">
-                    <span className="text-2xl sm:text-3xl font-heading font-light text-white mb-1 drop-shadow-md">{s.value}</span>
-                    <span className="text-[8px] font-sans uppercase tracking-[0.2em] text-[#34d399]/80 font-semibold">{s.label}</span>
+              <div className="flex flex-col">
+                {facts.map((f) => (
+                  <div key={f.label} className="flex flex-col py-3.5 border-b border-white/20 last:border-0 group">
+                    <span className="text-[9px] font-sans uppercase tracking-[0.3em] font-bold text-[#C49A38]/80 mb-1.5 group-hover:text-[#C49A38] transition-colors">{f.label}</span>
+                    <span className="text-[14px] font-sans font-bold text-white leading-snug group-hover:text-[#C49A38] transition-colors">{f.value}</span>
                   </div>
                 ))}
               </div>
+            </div>
+          </motion.div>
 
-              <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent mb-6" />
+          {/* COL 3 — CTA + image accent */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="flex flex-col gap-5"
+          >
+            {/* Key highlights - minimal list */}
+            <div className="relative flex-1 p-7 rounded-3xl bg-white/[0.13] border border-white/25 backdrop-blur-md overflow-hidden flex flex-col h-full">
+              <div className="absolute top-0 right-0 w-10 h-[2px] bg-[#C49A38]" />
+              <div className="absolute top-0 right-0 w-[2px] h-10 bg-[#C49A38]" />
 
-              {/* Data Table */}
-              <div className="flex flex-col gap-3">
-                {projectFacts.map((f, i) => (
-                  <div key={f.label} className="flex items-center justify-between group/row p-2 rounded-lg hover:bg-[#34d399]/5 transition-colors border border-transparent hover:border-[#34d399]/20">
-                    <span className="text-[10px] font-sans uppercase tracking-[0.3em] font-bold text-white/50 group-hover/row:text-[#34d399] transition-colors">{f.label}</span>
-                    <div className="h-[1px] flex-1 mx-4 border-b border-dashed border-[#34d399]/20 group-hover/row:border-[#34d399]/60 transition-colors" />
-                    <span className="text-[12px] font-sans font-medium tracking-wide text-white text-right">{f.value}</span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
+              <div className="text-[10px] font-sans uppercase tracking-[0.4em] text-[#C49A38] font-bold mb-6">Key Highlights</div>
 
-            {/* Premium Highlights */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="flex-1 flex flex-col justify-center p-6 sm:p-8 rounded-2xl bg-[#080d0a]/90 border border-[#34d399]/30 backdrop-blur-xl shadow-lg hover:border-[#34d399]/60 transition-colors duration-500"
-            >
-              <ul className="flex flex-col gap-3">
+              <ul className="flex flex-col justify-between flex-1 gap-0">
                 {[
-                  "Semi-furnished luxury residences",
-                  "Integrated directly with Pavilion Lifestyle Mall",
-                  "Seamless access to Damansara Heights MRT",
-                  "Freehold title in Kuala Lumpur's most affluent address",
-                  "Handover for Phase 1 starting early 2025",
-                ].map((h) => (
-                  <li key={h} className="flex items-start gap-3 group">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#34d399]/20 group-hover:bg-[#34d399] mt-1.5 transition-colors duration-500 shadow-[0_0_5px_rgba(52,211,153,0.5)]" />
-                    <span className="text-[11px] font-sans font-light text-white/60 leading-relaxed group-hover:text-white/90 transition-colors">{h}</span>
-                  </li>
+                  "Freehold in Damansara Heights",
+                  "Direct Mall Connection",
+                  "Seamless MRT Access",
+                  "Phase 1 Ready 2025",
+                  "Semi-Furnished Units",
+                ].map((h, i) => (
+                  <motion.li
+                    key={h}
+                    initial={{ opacity: 0, x: 15 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: 0.05 * i }}
+                    className="flex items-center gap-3 group cursor-default py-3 border-b border-white/10 last:border-0"
+                  >
+                    <div className="w-7 h-7 rounded-full border border-[#C49A38]/60 flex items-center justify-center shrink-0 group-hover:border-[#C49A38] group-hover:bg-[#C49A38]/20 transition-all duration-400">
+                      <div className="w-2 h-2 rounded-full bg-[#C49A38]" />
+                    </div>
+                    <span className="text-[13px] font-sans font-semibold text-white group-hover:text-[#C49A38] transition-colors leading-snug">{h}</span>
+                  </motion.li>
                 ))}
               </ul>
-            </motion.div>
 
-            {/* CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="flex flex-col sm:flex-row gap-3 mt-auto pt-4"
-            >
-              <a href="#contact" className="flex-1 flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#34d399]/10 border border-[#34d399]/40 text-[#34d399] text-[10px] uppercase font-sans tracking-[0.2em] font-bold hover:bg-[#34d399] hover:text-black transition-all duration-300 shadow-[0_0_15px_rgba(52,211,153,0.1)] hover:shadow-[0_0_25px_rgba(52,211,153,0.3)]">
-                <ConciergeBell className="w-3.5 h-3.5" /> Book Viewing
+              {/* Decorative bottom bar */}
+              <div className="mt-5 pt-4 border-t border-white/15 flex items-center justify-between">
+                <span className="text-[9px] font-sans uppercase tracking-[0.35em] text-[#C49A38]/70 font-bold">Pavilion Group</span>
+                <div className="flex gap-1 items-center">
+                  <div className="w-5 h-1.5 rounded-full bg-[#C49A38]" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#C49A38]/60" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#C49A38]/40" />
+                </div>
+              </div>
+            </div>
+
+            {/* CTA buttons */}
+            <div className="flex flex-col gap-3">
+              <a
+                href="#contact"
+                className="relative group flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-[#C49A38] text-black font-sans font-bold text-[10px] uppercase tracking-[0.25em] hover:shadow-[0_0_30px_rgba(196,154,56,0.6)] hover:-translate-y-0.5 transition-all duration-300 overflow-hidden"
+              >
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <ConciergeBell className="w-4 h-4 relative z-10" />
+                <span className="relative z-10">Book a Viewing</span>
               </a>
-              <a href="https://api.whatsapp.com/send?phone=601115223700" target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-black border border-white/10 text-white/80 text-[10px] uppercase font-sans tracking-[0.2em] font-bold hover:border-[#34d399]/50 hover:text-white transition-all duration-300">
-                <Anchor className="w-3.5 h-3.5" /> WhatsApp
+              <a
+                href="https://api.whatsapp.com/send?phone=601115223700"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white/10 border border-white/20 text-white font-sans font-bold text-[10px] uppercase tracking-[0.25em] hover:border-[#C49A38]/60 hover:bg-[#C49A38]/15 hover:-translate-y-0.5 transition-all duration-300 backdrop-blur-sm"
+              >
+                <MessageSquare className="w-4 h-4" />
+                <span>WhatsApp Us</span>
               </a>
-            </motion.div>
-          </div>
+            </div>
+          </motion.div>
         </div>
       </div>
-
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#34d399]/30 to-transparent" />
     </section>
   );
 }

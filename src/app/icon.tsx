@@ -24,7 +24,7 @@ export default function Icon() {
                     alignItems: "center",
                     justifyContent: "center",
                     borderRadius: "20%",
-                    border: "1px solid #059669",
+                    border: "1px solid #8B6914",
                 }}
             >
                 {/* Simple geometric Gem representation */}
@@ -32,9 +32,9 @@ export default function Icon() {
                     style={{
                         width: "16px",
                         height: "16px",
-                        background: "linear-gradient(135deg, #10b981, #059669)",
+                        background: "linear-gradient(135deg, #A67C2E, #8B6914)",
                         transform: "rotate(45deg)",
-                        boxShadow: "0 0 10px rgba(5, 150, 105,0.5)",
+                        boxShadow: "0 0 10px rgba(139, 105, 20,0.5)",
                     }}
                 />
             </div>
