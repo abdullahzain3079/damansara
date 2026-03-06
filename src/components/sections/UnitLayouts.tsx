@@ -3,7 +3,16 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { BedDouble, Bath, Maximize2, Building2, MessageSquare, Eye, X, Star } from "lucide-react";
+import { Maximize2, Building2, MessageSquare, X, ArrowUpRight, Send } from "lucide-react";
+
+/* WhatsApp SVG Icon */
+function WhatsAppIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+  );
+}
 
 const residentialUnits = [
   {
@@ -49,63 +58,79 @@ const residentialUnits = [
 
 type Unit = typeof residentialUnits[0];
 
+/* ── Immersive Modal — Large Image + Buttons Below ─────────── */
 function UnitModal({ unit, onClose }: { unit: Unit; onClose: () => void }) {
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[200] flex items-center justify-center p-4"
+      className="fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-6"
       onClick={onClose}
     >
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-lg" />
+      <div className="absolute inset-0 bg-black/70 backdrop-blur-xl" />
       <motion.div
-        initial={{ scale: 0.96, y: 20 }}
+        initial={{ scale: 0.92, y: 40 }}
         animate={{ scale: 1, y: 0 }}
-        exit={{ scale: 0.96, y: 20 }}
-        transition={{ type: "spring", stiffness: 280, damping: 28 }}
+        exit={{ scale: 0.92, y: 40 }}
+        transition={{ type: "spring", stiffness: 260, damping: 26 }}
         onClick={(e) => e.stopPropagation()}
-        className="relative z-10 max-w-2xl w-full rounded-3xl bg-white border border-[#C49A38]/20 overflow-hidden shadow-[0_40px_100px_rgba(0,0,0,0.4)] max-h-[90vh] overflow-y-auto"
+        className="relative z-10 max-w-5xl w-full flex flex-col max-h-[92vh]"
       >
-        <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-[#C49A38] to-transparent" />
-        <div className="relative h-52 overflow-hidden">
-          <Image src={unit.image} alt={unit.label} fill sizes="700px" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-white via-white/20 to-transparent" />
-          <button onClick={onClose} className="absolute top-4 right-4 w-9 h-9 flex items-center justify-center rounded-full bg-white/80 border border-[#C49A38]/20 text-[#888] hover:text-[#C49A38] transition-colors z-20">
+        {/* Large image — clean, no heavy overlays */}
+        <div className="relative w-full h-[55vh] sm:h-[70vh] rounded-t-3xl overflow-hidden">
+          <Image src={unit.image} alt={unit.label} fill sizes="100vw" className="object-cover" priority />
+
+          {/* Very subtle bottom gradient only */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+
+          {/* Close button */}
+          <button onClick={onClose} className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center rounded-full bg-white/15 border border-white/25 text-white/90 hover:text-white hover:bg-white/25 transition-all z-30 backdrop-blur-md">
             <X className="w-4 h-4" />
           </button>
-          <div className="absolute bottom-4 left-6">
-            <div className="text-[10px] uppercase tracking-[0.3em] text-[#C49A38] font-bold font-sans">{unit.type} · {unit.label}</div>
+
+          {/* Bottom-left: unit info overlay — minimal */}
+          <div className="absolute bottom-5 left-5 sm:bottom-6 sm:left-6 z-20">
+            <div className="text-[10px] uppercase tracking-[0.4em] text-[#E8C66A] font-bold font-sans mb-1" style={{ textShadow: "0 1px 8px rgba(0,0,0,0.7)" }}>{unit.floors} · {unit.type}</div>
+            <div className="text-2xl sm:text-3xl md:text-4xl font-heading font-light text-white leading-none" style={{ textShadow: "0 2px 16px rgba(0,0,0,0.7)" }}>{unit.label}</div>
+          </div>
+
+          {/* Bottom-right: sqft */}
+          <div className="absolute bottom-5 right-5 sm:bottom-6 sm:right-6 z-20 text-right">
+            <div className="text-2xl sm:text-3xl font-heading font-medium text-white" style={{ textShadow: "0 2px 12px rgba(0,0,0,0.6)" }}>{unit.sqft}</div>
+            <div className="text-[8px] font-sans text-white/70 uppercase tracking-widest mt-0.5" style={{ textShadow: "0 1px 6px rgba(0,0,0,0.5)" }}>sq.ft.</div>
           </div>
         </div>
-        <div className="p-6 sm:p-8">
-          <div className="text-3xl font-heading font-normal text-black mb-1">{unit.sqft} <span className="text-base font-sans font-light text-[#888]">sq.ft.</span></div>
-          <div className="text-xs text-[#C49A38] font-sans uppercase tracking-widest font-bold mb-6">{unit.floors}</div>
-          <div className="grid grid-cols-3 gap-3 mb-6">
-            {[
-              { label: "Size", value: `${unit.sqft} sf`, icon: Maximize2 },
-              { label: "Zone", value: unit.floors, icon: Building2 },
-              { label: "Price", value: unit.price, icon: Star },
-            ].map((s) => (
-              <div key={s.label} className="flex flex-col items-center p-4 rounded-2xl bg-[#FDFBF7] border border-[#C49A38]/20 text-center gap-1.5">
-                <s.icon className="w-4 h-4 text-[#C49A38]" />
-                <div className="text-sm font-sans font-semibold text-black">{s.value}</div>
-                <div className="text-[9px] font-sans uppercase tracking-widest text-[#C49A38]/70 font-bold">{s.label}</div>
-              </div>
-            ))}
-          </div>
-          <div className="flex flex-wrap gap-2 mb-6">
+
+        {/* Buttons below image — clean white strip */}
+        <div className="rounded-b-3xl bg-white px-5 sm:px-8 py-4 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+          {/* Features */}
+          <div className="flex flex-wrap gap-1.5 justify-center sm:justify-start">
             {unit.features.map((f) => (
-              <span key={f} className="px-4 py-1.5 rounded-full bg-[#FDFBF7] border border-[#C49A38]/30 text-[10px] text-[#C49A38] font-sans font-bold uppercase tracking-[0.1em]">{f}</span>
+              <span key={f} className="px-3 py-1 rounded-full border border-[#C49A38]/25 bg-[#FDFBF7] text-[8px] sm:text-[9px] text-[#B8860B] font-sans font-bold uppercase tracking-[0.1em]">{f}</span>
             ))}
           </div>
-          <a
-            href={`https://wa.me/60112880808?text=Hi%2C%20I'm%20interested%20in%20the%20${encodeURIComponent(unit.type)}%20at%20Pavilion%20Damansara%20Heights`}
-            target="_blank" rel="noopener noreferrer"
-            className="w-full flex items-center justify-center gap-2.5 py-3.5 rounded-2xl bg-[#C49A38] text-black font-sans font-bold text-[11px] uppercase tracking-[0.2em] hover:shadow-[0_0_30px_rgba(196,154,56,0.4)] transition-all duration-300"
-          >
-            <MessageSquare className="w-4 h-4" /> Enquire on WhatsApp
-          </a>
+          {/* Action buttons */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <a
+              href="#contact"
+              onClick={onClose}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#C49A38]/30 bg-white text-[#B8860B] font-sans font-bold text-[9px] sm:text-[10px] uppercase tracking-[0.18em] hover:bg-[#FDFBF7] hover:border-[#C49A38]/60 transition-all duration-300"
+            >
+              <Send className="w-3.5 h-3.5" />
+              <span>Enquire Now</span>
+            </a>
+            <a
+              href={`https://wa.me/60112880808?text=Hi%2C%20I'm%20interested%20in%20the%20${encodeURIComponent(unit.type)}%20at%20Pavilion%20Damansara%20Heights`}
+              target="_blank" rel="noopener noreferrer"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-full font-sans font-bold text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-white hover:shadow-[0_0_25px_rgba(196,154,56,0.5)] hover:-translate-y-0.5 transition-all duration-300 group overflow-hidden relative"
+              style={{ background: "linear-gradient(135deg, #25D366, #128C7E)" }}
+            >
+              <div className="absolute top-0 left-[-100%] w-1/2 h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 group-hover:animate-[shine-sweep_1.5s_ease-in-out_infinite]" />
+              <WhatsAppIcon className="w-4 h-4 relative z-10" />
+              <span className="relative z-10">Register Now</span>
+            </a>
+          </div>
         </div>
       </motion.div>
     </motion.div>
@@ -131,121 +156,109 @@ export default function UnitLayouts() {
   };
 
   return (
-    <section id="units" className="relative overflow-hidden min-h-screen">
+    <section id="units" className="relative overflow-hidden" style={{ background: "linear-gradient(180deg, #F9F1E0 0%, #F5EBCE 30%, #EDE1C4 60%, #F5EBCE 100%)" }}>
 
-      {/* Full-bleed background — highly visible */}
-      <AnimatePresence>
-        <motion.div
-          key={`bg-${activeIdx}`}
-          initial={{ opacity: 0, scale: 1.05 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 1.6, ease: "easeInOut" }}
-          className="absolute inset-0"
-        >
-          <Image src={activeUnit.bgImage} alt="" fill sizes="100vw" priority className="object-cover" />
-        </motion.div>
-      </AnimatePresence>
+      {/* Layered warm glow effects */}
+      <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 80% 60% at 60% 50%, rgba(196,154,56,0.08) 0%, transparent 70%)" }} />
+      <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, #B8860B 1px, transparent 0)", backgroundSize: "32px 32px" }} />
 
-      {/* Overlays — minimal, let image breathe */}
-      {/* Dark rich umber tone — aligns with bronze palette, NOT black */}
-      <div className="absolute inset-0 bg-[#1C1410]/70" />
-      {/* Left-side slight lightening for content panel contrast */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#1C1410]/40 via-transparent to-transparent" />
-      {/* Subtle vignette edges */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#1C1410]/80 via-transparent to-[#1C1410]/50" />
-      {/* Gold shimmer accent lines */}
-      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#C49A38] to-transparent opacity-80" />
-      <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#C49A38]/60 to-transparent" />
+      {/* Decorative gold accent line at top */}
+      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#C49A38]/50 to-transparent" />
 
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-16 sm:py-24 min-h-screen flex flex-col justify-center">
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-20 sm:py-28">
 
         {/* Header */}
-        <div className="mb-12">
+        <div className="mb-14 sm:mb-20">
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-[#C49A38] font-sans text-[10px] uppercase tracking-[0.45em] font-bold flex items-center gap-3 mb-4"
+            className="flex items-center gap-3 mb-5"
           >
-            <Building2 className="w-3.5 h-3.5" />
-            Luxury Residences · Pavilion Damansara Heights
+            <div className="w-10 h-[1px] bg-gradient-to-r from-[#C49A38] to-transparent" />
+            <span className="text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.4em] font-bold text-[#C49A38]">
+              Luxury Residences · Pavilion Damansara Heights
+            </span>
           </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="text-4xl sm:text-6xl font-heading font-normal text-white leading-tight drop-shadow-lg"
+            className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-heading font-normal leading-[1.05] tracking-tight text-[#222]"
           >
             Unit <em className="italic font-light text-[#C49A38]">Layouts</em>
           </motion.h2>
         </div>
 
-        {/* Main grid */}
-        <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+        {/* Main layout — side by side */}
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-start">
 
-          {/* LEFT: Unit selector */}
-          <div className="lg:col-span-4 flex flex-col gap-3">
-            {residentialUnits.map((u, i) => (
-              <motion.button
-                key={u.type}
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.12 }}
-                onClick={() => select(i)}
-                className={`group relative text-left rounded-2xl border transition-all duration-500 overflow-hidden
-                  ${i === activeIdx
-                    ? "bg-[#C49A38] border-[#C49A38] shadow-[0_10px_40px_rgba(196,154,56,0.4)]"
-                    : "bg-white/10 border-white/15 hover:border-[#C49A38]/50 hover:bg-white/15 backdrop-blur-md"
-                  }`}
-              >
-                {i === activeIdx && (
-                  <div className="absolute inset-0 bg-gradient-to-br from-white/15 to-transparent" />
-                )}
-                <div className="relative px-6 py-5">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className={`text-[9px] font-sans uppercase tracking-[0.35em] font-bold
-                      ${i === activeIdx ? "text-black/60" : "text-[#C49A38]"}`}>
-                      0{i + 1} · {u.type}
-                    </span>
-                    {u.highlight && (
-                      <span className={`text-[7px] uppercase tracking-widest px-2 py-0.5 rounded-full border font-bold
-                        ${i === activeIdx ? "border-black/20 text-black/50 bg-black/10" : "border-[#C49A38]/50 text-[#C49A38] bg-[#C49A38]/10"}`}>
-                        Hot
+          {/* LEFT: Unit Selector Cards */}
+          <div className="lg:col-span-4 flex flex-col gap-4">
+            {residentialUnits.map((u, i) => {
+              const isActive = i === activeIdx;
+              return (
+                <motion.button
+                  key={u.type}
+                  initial={{ opacity: 0, x: -30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: i * 0.12 }}
+                  onClick={() => select(i)}
+                  className={`group relative text-left rounded-2xl transition-all duration-500 overflow-hidden
+                    ${isActive
+                      ? "bg-white shadow-[0_8px_40px_rgba(196,154,56,0.25),_0_2px_10px_rgba(0,0,0,0.06)] ring-1 ring-[#C49A38]/50"
+                      : "bg-white/60 hover:bg-white/90 hover:shadow-[0_4px_20px_rgba(196,154,56,0.15)] border border-[#C49A38]/15 hover:border-[#C49A38]/35 backdrop-blur-sm"
+                    }`}
+                >
+                  {/* Active indicator — gold left bar */}
+                  <div className={`absolute left-0 top-0 bottom-0 w-[3px] rounded-l-2xl transition-all duration-500 ${isActive ? "bg-gradient-to-b from-[#C49A38] via-[#D4AF5C] to-[#C49A38]" : "bg-transparent"}`} />
+
+                  <div className="relative px-6 py-5">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className={`text-[9px] font-sans uppercase tracking-[0.35em] font-bold transition-colors duration-300 ${isActive ? "text-[#C49A38]" : "text-[#B8860B]/60"}`}>
+                        0{i + 1} · {u.type}
                       </span>
-                    )}
-                  </div>
-                  <div className={`text-xl sm:text-2xl font-heading font-light tracking-wide transition-colors duration-500
-                    ${i === activeIdx ? "text-black" : "text-white group-hover:text-white"}`}>
-                    {u.label}
-                  </div>
-                  <div className={`text-[11px] font-sans mt-1.5 font-medium
-                    ${i === activeIdx ? "text-black/55" : "text-white/50 group-hover:text-white/70"}`}>
-                    {u.sqft} <span className="text-[9px]">sq.ft.</span>
-                  </div>
-                </div>
-              </motion.button>
-            ))}
+                      {u.highlight && (
+                        <span className="text-[7px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#C49A38]/10 border border-[#C49A38]/30 text-[#C49A38] font-bold">
+                          Hot
+                        </span>
+                      )}
+                    </div>
+                    <div className={`text-xl sm:text-2xl font-heading font-normal tracking-wide transition-colors duration-300 ${isActive ? "text-[#222]" : "text-[#555] group-hover:text-[#333]"}`}>
+                      {u.label}
+                    </div>
+                    <div className={`text-[11px] font-sans mt-1.5 font-medium transition-colors duration-300 ${isActive ? "text-[#888]" : "text-[#aaa] group-hover:text-[#888]"}`}>
+                      {u.sqft} <span className="text-[9px]">sq.ft.</span>
+                    </div>
 
-            {/* Pagination */}
-            <div className="flex gap-2 mt-2 pl-1">
+                    {/* Active arrow indicator */}
+                    <div className={`absolute right-5 top-1/2 -translate-y-1/2 transition-all duration-500 ${isActive ? "opacity-100 translate-x-0" : "opacity-0 translate-x-2"}`}>
+                      <ArrowUpRight className="w-4 h-4 text-[#C49A38]" />
+                    </div>
+                  </div>
+                </motion.button>
+              );
+            })}
+
+            {/* Pagination dots */}
+            <div className="flex gap-2 mt-3 pl-1">
               {residentialUnits.map((_, i) => (
                 <button
                   key={i}
                   onClick={() => select(i)}
                   className={`rounded-full transition-all duration-500
                     ${i === activeIdx
-                      ? "bg-[#C49A38] w-8 h-2 shadow-[0_0_12px_rgba(196,154,56,0.6)]"
-                      : "bg-white/30 hover:bg-[#C49A38]/60 w-2 h-2"}`}
+                      ? "bg-[#C49A38] w-8 h-2 shadow-[0_0_12px_rgba(196,154,56,0.5)]"
+                      : "bg-[#C49A38]/20 hover:bg-[#C49A38]/40 w-2 h-2"}`}
                 />
               ))}
             </div>
           </div>
 
-          {/* RIGHT: Showcase */}
+          {/* RIGHT: Showcase Panel */}
           <AnimatePresence mode="wait">
             <motion.div
               key={`showcase-${activeIdx}`}
@@ -253,98 +266,85 @@ export default function UnitLayouts() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-8 flex flex-col gap-5"
+              className="lg:col-span-8 flex flex-col gap-4"
             >
-              {/* Floor plan image */}
-              <div className="relative aspect-[16/9] rounded-3xl overflow-hidden group shadow-[0_10px_60px_rgba(0,0,0,0.4)] border border-white/10">
-                {/* Corner brackets */}
-                <div className="absolute top-0 left-0 w-14 h-14 border-t-2 border-l-2 border-[#C49A38]/70 rounded-tl-3xl z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="absolute bottom-0 right-0 w-14 h-14 border-b-2 border-r-2 border-[#C49A38]/70 rounded-br-3xl z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
+              {/* Main image card — all info integrated */}
+              <div
+                className="relative aspect-[16/10] sm:aspect-[16/9] rounded-3xl overflow-hidden group cursor-pointer"
+                onClick={() => setModalUnit(activeUnit)}
+                style={{
+                  boxShadow: "0 16px 60px rgba(196,154,56,0.15), 0 4px 16px rgba(0,0,0,0.08)",
+                }}
+              >
                 <Image
                   src={activeUnit.image}
                   alt={activeUnit.label}
                   fill
                   sizes="(max-width: 768px) 100vw, 60vw"
-                  className="object-cover transition-transform duration-[2.5s] ease-out group-hover:scale-105"
+                  className="object-cover transition-transform duration-[3s] ease-out group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1C1410]/85 via-[#1C1410]/20 to-transparent" />
 
-                {/* Badge */}
+                {/* Gradient overlays — stronger for better text visibility */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/5" />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-transparent" />
+
+                {/* Top-left badge */}
                 <div className="absolute top-4 left-4 z-20">
-                  <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/40 border border-[#C49A38]/40 backdrop-blur-md">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#C49A38] animate-pulse shadow-[0_0_8px_rgba(196,154,56,0.9)]" />
-                    <span className="text-[9px] uppercase tracking-[0.25em] font-sans font-bold text-white">{activeUnit.type} Area</span>
+                  <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#C49A38]/20 backdrop-blur-md shadow-sm">
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#C49A38] shadow-[0_0_6px_rgba(196,154,56,0.8)]" />
+                    <span className="text-[9px] uppercase tracking-[0.25em] font-sans font-bold text-[#333]">{activeUnit.type} Collection</span>
                   </div>
                 </div>
 
-                {/* Bottom HUD */}
-                <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 z-20">
-                  <div className="flex items-end justify-between gap-4">
-                    <div>
-                      <div className="text-[10px] uppercase tracking-[0.3em] text-[#C49A38] font-bold font-sans mb-2">{activeUnit.floors}</div>
-                      <div className="text-3xl sm:text-4xl font-heading font-light text-white leading-none drop-shadow-lg">{activeUnit.label}</div>
+                {/* Top-right compact stats pills — gold/bronze color */}
+                <div className="absolute top-4 right-4 z-20 hidden sm:flex items-center gap-2">
+                  {[
+                    { icon: Maximize2, val: `${activeUnit.sqft} sf` },
+                    { icon: Building2, val: activeUnit.floors },
+                  ].map((s, idx) => (
+                    <div key={idx} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#C49A38]/90 border border-[#E8C66A]/40 backdrop-blur-md shadow-lg">
+                      <s.icon className="w-3 h-3 text-white" strokeWidth={1.5} />
+                      <span className="text-[9px] font-sans font-bold text-white uppercase tracking-wider">{s.val}</span>
                     </div>
-                    <div className="text-right">
-                      <div className="text-2xl sm:text-3xl font-heading font-medium text-white drop-shadow-md">{activeUnit.sqft}</div>
-                      <div className="text-[9px] font-sans text-white/50 uppercase tracking-widest mt-1">sq.ft.</div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Hover overlay */}
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-30 bg-black/25 backdrop-blur-[2px]">
-                  <button
-                    onClick={() => setModalUnit(activeUnit)}
-                    className="flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white border border-[#C49A38]/30 hover:border-[#C49A38] text-black font-sans font-bold text-[10px] uppercase tracking-[0.25em] transition-all duration-300 shadow-2xl hover:shadow-[0_0_40px_rgba(196,154,56,0.5)] hover:scale-105"
-                  >
-                    <Eye className="w-4 h-4 text-[#C49A38]" /> Inspect Layout
-                  </button>
-                </div>
-              </div>
-
-              {/* Stats bar — glassmorphism */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md shadow-lg">
-                {[
-                  { icon: Maximize2, label: "Size", val: `${activeUnit.sqft} sf` },
-                  { icon: BedDouble, label: "Beds", val: Number(activeUnit.beds) > 0 ? String(activeUnit.beds) : "—" },
-                  { icon: Bath, label: "Baths", val: Number(activeUnit.baths) > 0 ? String(activeUnit.baths) : "—" },
-                  { icon: Building2, label: "Zone", val: activeUnit.floors },
-                ].map((s) => (
-                  <div key={s.label} className="flex flex-col gap-1.5 pl-4 border-l border-[#C49A38]/30 hover:border-[#C49A38]/70 transition-colors group cursor-default">
-                    <div className="flex items-center gap-1.5">
-                      <s.icon className="w-3 h-3 text-[#C49A38]" strokeWidth={1.5} />
-                      <span className="text-[9px] uppercase tracking-widest font-sans font-bold text-white/50 group-hover:text-[#C49A38]/80 transition-colors">{s.label}</span>
-                    </div>
-                    <div className="text-lg font-heading font-normal text-white">{s.val}</div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Features + CTA */}
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-1">
-                <div className="flex flex-wrap gap-2">
-                  {activeUnit.features.map((f) => (
-                    <span key={f}
-                      className="text-[9px] font-sans font-bold uppercase tracking-widest text-[#C49A38] px-3.5 py-1.5 rounded-full border border-[#C49A38]/30 bg-[#C49A38]/10 backdrop-blur-sm hover:border-[#C49A38]/60 hover:bg-[#C49A38]/20 transition-all duration-300">
-                      {f}
-                    </span>
                   ))}
                 </div>
-                <a
-                  href={`https://wa.me/60112880808?text=I'm%20interested%20in%20${encodeURIComponent(activeUnit.type)}%20at%20Pavilion%20Damansara%20Heights`}
-                  target="_blank" rel="noopener noreferrer"
-                  className="shrink-0 relative flex items-center gap-2 px-7 py-3 rounded-full bg-[#C49A38] text-black font-sans font-bold text-[10px] uppercase tracking-[0.2em] hover:shadow-[0_0_30px_rgba(196,154,56,0.6)] hover:-translate-y-0.5 transition-all duration-300 overflow-hidden group"
-                >
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 -skew-x-12" />
-                  <MessageSquare className="w-3.5 h-3.5 relative z-10" />
-                  <span className="relative z-10">Enquire Now</span>
-                </a>
+
+                {/* Bottom overlay — title + features */}
+                <div className="absolute bottom-0 left-0 right-0 z-20 p-5 sm:p-7">
+                  {/* Title row */}
+                  <div className="flex items-end justify-between gap-4 mb-3">
+                    <div>
+                      <div className="text-[10px] uppercase tracking-[0.35em] text-[#E8C66A] font-bold font-sans mb-1.5" style={{ textShadow: "0 1px 8px rgba(0,0,0,0.7)" }}>{activeUnit.floors}</div>
+                      <div className="text-2xl sm:text-3xl lg:text-4xl font-heading font-light text-white leading-none" style={{ textShadow: "0 2px 16px rgba(0,0,0,0.7)" }}>{activeUnit.label}</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-xl sm:text-2xl lg:text-3xl font-heading font-medium text-white" style={{ textShadow: "0 2px 14px rgba(0,0,0,0.7)" }}>{activeUnit.sqft}</div>
+                      <div className="text-[8px] font-sans text-white/70 uppercase tracking-widest mt-0.5" style={{ textShadow: "0 1px 6px rgba(0,0,0,0.5)" }}>sq.ft.</div>
+                    </div>
+                  </div>
+
+                  {/* Features row — gold/bronze pills */}
+                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/20">
+                    {activeUnit.features.map((f) => (
+                      <span key={f} className="px-2.5 py-1 rounded-full bg-[#C49A38]/20 border border-[#C49A38]/40 text-[8px] sm:text-[9px] text-[#E8C66A] font-sans font-bold uppercase tracking-[0.08em] backdrop-blur-sm" style={{ textShadow: "0 1px 4px rgba(0,0,0,0.4)" }}>{f}</span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Hover — expand prompt */}
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 z-30 bg-black/10">
+                  <div className="flex items-center gap-2 px-6 py-3 rounded-full bg-white/90 border border-[#C49A38]/30 text-[#333] font-sans font-bold text-[10px] uppercase tracking-[0.2em] shadow-2xl backdrop-blur-md">
+                    <Maximize2 className="w-4 h-4 text-[#C49A38]" /> View Full
+                  </div>
+                </div>
               </div>
             </motion.div>
           </AnimatePresence>
         </div>
       </div>
+
+      {/* Bottom accent line */}
+      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#C49A38]/40 to-transparent" />
 
       <AnimatePresence>
         {modalUnit && <UnitModal unit={modalUnit} onClose={() => setModalUnit(null)} />}

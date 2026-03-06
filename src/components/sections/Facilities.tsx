@@ -113,7 +113,7 @@ export default function Facilities() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="text-3xl sm:text-5xl md:text-6xl font-heading font-normal text-white leading-tight drop-shadow-lg"
+            className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-heading font-normal leading-[1.05] tracking-tight text-white drop-shadow-lg"
           >
             Sky-High <em className="italic font-light text-[#C49A38]">Facilities</em>
           </motion.h2>

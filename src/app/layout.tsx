@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Playfair_Display } from "next/font/google";
+import { Montserrat, Playfair_Display, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import ViewportNormalizer from "@/components/layout/ViewportNormalizer";
@@ -12,6 +12,12 @@ const montserrat = Montserrat({
 const playfair = Playfair_Display({
   variable: "--font-heading",
   subsets: ["latin"],
+});
+
+const cormorant = Cormorant_Garamond({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const viewport: Viewport = {
@@ -72,7 +78,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${montserrat.variable} ${playfair.variable} antialiased bg-dark-bg text-champagne`}
+        className={`${montserrat.variable} ${playfair.variable} ${cormorant.variable} antialiased bg-dark-bg text-champagne`}
       >
         <ViewportNormalizer />
         <SmoothScroll>

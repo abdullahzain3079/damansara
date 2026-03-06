@@ -1,13 +1,13 @@
 "use client";
 
-import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import { useInView as useInViewRIO } from "react-intersection-observer";
 import {
   MapPin, Train, ShoppingBag, Building2, Landmark, Plane, Car,
-  ArrowRight, ChevronLeft, ChevronRight, Star, Globe, Wifi,
-  TrendingUp, Eye, Navigation
+  ArrowRight, Star, Wifi,
+  TrendingUp, Send, Navigation
 } from "lucide-react";
 
 /* ── Slide images ─────────────────────────────────────── */
@@ -83,7 +83,7 @@ function BgSlider({ current, slides }: { current: number; slides: { src: string;
           />
         </motion.div>
       ))}
-      {/* Deep dark umber gradient overlay — left-heavy for readability */}
+      {/* Dark overlay — strong enough for text but preserving image visibility */}
       <div className="absolute inset-0 bg-gradient-to-r from-[#171410]/95 via-[#1F1B16]/80 to-[#1F1B16]/40" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#100D0A] via-transparent to-[#100D0A]/60" />
       {/* Gold shimmer line at bottom */}
@@ -108,8 +108,18 @@ function StatItem({ value, label, icon: Icon, delay }: { value: string; label: s
         <Icon className="w-5 h-5 text-[#C49A38] transition-colors duration-500" strokeWidth={1.5} />
       </div>
       <div>
-        <div className="text-3xl sm:text-4xl font-heading font-medium text-[#C49A38] group-hover:text-white transition-colors duration-500 stat-number leading-none mb-2 drop-shadow-md">{value}</div>
-        <div className="text-[10px] uppercase tracking-[0.2em] text-[#C49A38]/80 group-hover:text-[#C49A38] transition-colors font-bold font-sans">{label}</div>
+        <div
+          className="text-3xl sm:text-4xl font-heading font-semibold leading-none mb-2"
+          style={{
+            color: "#E8C66A",
+            textShadow: "0 0 20px rgba(196,154,56,0.4), 0 2px 6px rgba(0,0,0,0.5)",
+          }}
+        >
+          {value}
+        </div>
+        <div className="text-[10px] uppercase tracking-[0.2em] text-white/80 group-hover:text-[#E8C66A] transition-colors font-bold font-sans">
+          {label}
+        </div>
       </div>
     </motion.div>
   );
@@ -148,7 +158,11 @@ export default function LocationFacts() {
               whileInView={{ opacity: 1, filter: "blur(0px)", x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[#C49A38] font-sans text-[10px] uppercase tracking-[0.3em] font-semibold flex items-center gap-3 mb-6"
+              className="font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.3em] font-bold flex items-center gap-3 mb-6"
+              style={{
+                color: "#E8C66A",
+                textShadow: "0 0 12px rgba(196,154,56,0.4)",
+              }}
             >
               <Navigation className="w-3.5 h-3.5" />
               Prime Location — Damansara Heights, KL
@@ -163,11 +177,24 @@ export default function LocationFacts() {
                   animate={{ y: 0, opacity: 1 }}
                   exit={{ y: -40, opacity: 0 }}
                   transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-heading font-normal leading-[1.1] tracking-tight drop-shadow-lg text-white"
+                  className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-heading font-normal leading-[1.05] tracking-tight"
+                  style={{
+                    color: "#FFFFFF",
+                    textShadow: "0 4px 20px rgba(0,0,0,0.6), 0 0 40px rgba(0,0,0,0.3)",
+                  }}
                 >
                   {slides[current].headline.split(" ").map((w, i) =>
                     i === slides[current].headline.split(" ").length - 1 ? (
-                      <span key={i} className="text-[#C49A38] italic font-light">{w} </span>
+                      <span
+                        key={i}
+                        className="italic font-light"
+                        style={{
+                          color: "#E8C66A",
+                          textShadow: "0 0 25px rgba(196,154,56,0.5), 0 2px 10px rgba(0,0,0,0.5)",
+                        }}
+                      >
+                        {w}{" "}
+                      </span>
                     ) : <span key={i}>{w} </span>
                   )}
                 </motion.h1>
@@ -181,7 +208,11 @@ export default function LocationFacts() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 20 }}
                 transition={{ duration: 0.5, delay: 0.15 }}
-                className="text-white/60 text-base md:text-lg font-sans font-light tracking-wide max-w-lg"
+                className="text-base md:text-lg font-sans font-light tracking-wide max-w-lg"
+                style={{
+                  color: "rgba(255,255,255,0.8)",
+                  textShadow: "0 2px 8px rgba(0,0,0,0.5)",
+                }}
               >
                 {slides[current].sub}
               </motion.p>
@@ -199,11 +230,19 @@ export default function LocationFacts() {
               transition={{ duration: 0.8, delay: 0.1 }}
             >
               <div className="flex items-center gap-4 mb-8">
-                <div className="w-12 h-[1px] bg-gradient-to-r from-[#C49A38]/80 to-transparent" />
-                <div className="text-[10px] uppercase tracking-[0.4em] text-[#C49A38] font-bold font-sans">Strategic Connectivity</div>
+                <div className="w-12 h-[1px] bg-gradient-to-r from-[#C49A38] to-transparent" />
+                <div
+                  className="text-[10px] sm:text-[11px] uppercase tracking-[0.4em] font-extrabold font-sans"
+                  style={{
+                    color: "#E8C66A",
+                    textShadow: "0 0 10px rgba(196,154,56,0.3)",
+                  }}
+                >
+                  Strategic Connectivity
+                </div>
               </div>
 
-              <div className="relative pl-6 border-l border-[#C49A38]/15 space-y-6">
+              <div className="relative pl-6 border-l border-[#C49A38]/25 space-y-6">
                 {connectivity.map((item, i) => (
                   <motion.div
                     key={item.name}
@@ -218,12 +257,28 @@ export default function LocationFacts() {
 
                     <div className="flex gap-4 sm:gap-5 items-start">
                       <div className="w-10 h-10 rounded-full flex items-center justify-center bg-black/20 border border-[#C49A38]/30 group-hover:border-[#C49A38] group-hover:bg-[#C49A38]/10 transition-all duration-500 shrink-0">
-                        <item.icon className={`w-4 h-4 ${item.highlight ? "text-[#C49A38]" : "text-white/40"} group-hover:text-[#C49A38] transition-colors`} strokeWidth={1.5} />
+                        <item.icon className={`w-4 h-4 ${item.highlight ? "text-[#E8C66A]" : "text-white/50"} group-hover:text-[#E8C66A] transition-colors`} strokeWidth={1.5} />
                       </div>
 
                       <div>
-                        <div className={`text-sm tracking-wide font-medium font-sans ${item.highlight ? "text-white" : "text-white/60"} group-hover:text-white transition-colors duration-300`}>{item.name}</div>
-                        <div className="text-[11px] font-sans tracking-wide text-white/40 mt-1 max-w-xs leading-relaxed group-hover:text-white/70 transition-colors duration-300">{item.detail}</div>
+                        <div
+                          className={`text-sm sm:text-[15px] tracking-wide font-semibold font-sans group-hover:text-white transition-colors duration-300`}
+                          style={{
+                            color: item.highlight ? "#FFFFFF" : "rgba(255,255,255,0.85)",
+                            textShadow: "0 1px 4px rgba(0,0,0,0.4)",
+                          }}
+                        >
+                          {item.name}
+                        </div>
+                        <div
+                          className="text-[11px] sm:text-xs font-sans tracking-wide mt-1 max-w-xs leading-relaxed group-hover:text-white/80 transition-colors duration-300"
+                          style={{
+                            color: "rgba(255,255,255,0.6)",
+                            textShadow: "0 1px 3px rgba(0,0,0,0.3)",
+                          }}
+                        >
+                          {item.detail}
+                        </div>
                       </div>
                     </div>
                   </motion.div>
@@ -231,7 +286,7 @@ export default function LocationFacts() {
               </div>
             </motion.div>
 
-            {/* RIGHT — Project Highlights (equal column, starts at same level) */}
+            {/* RIGHT — Project Highlights */}
             <motion.div
               initial={{ opacity: 0, x: 60 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -242,8 +297,16 @@ export default function LocationFacts() {
               {/* Stats grid */}
               <div ref={statsRef}>
                 <div className="flex items-center gap-4 mb-8">
-                  <div className="w-12 h-[1px] bg-gradient-to-r from-[#C49A38]/80 to-transparent" />
-                  <div className="text-[10px] font-sans uppercase tracking-[0.4em] text-[#C49A38] font-bold">Project Highlights</div>
+                  <div className="w-12 h-[1px] bg-gradient-to-r from-[#C49A38] to-transparent" />
+                  <div
+                    className="text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.4em] font-extrabold"
+                    style={{
+                      color: "#E8C66A",
+                      textShadow: "0 0 10px rgba(196,154,56,0.3)",
+                    }}
+                  >
+                    Project Highlights
+                  </div>
                 </div>
                 <div className="grid grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-y-10">
                   {facts.map((f, i) => (
@@ -258,45 +321,55 @@ export default function LocationFacts() {
                   href="https://maps.google.com/?q=Pavilion+Damansara+Heights"
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="flex-[1.2] group relative p-5 sm:p-6 bg-white border border-[#C49A38]/10 hover:border-[#C49A38]/40 rounded-2xl flex items-center justify-between transition-all duration-500 overflow-hidden shadow-sm"
+                  whileHover={{ scale: 1.03, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="flex-[1.2] group relative p-5 sm:p-6 rounded-2xl flex items-center justify-between transition-all duration-500 overflow-hidden"
+                  style={{
+                    background: "rgba(255,255,255,0.95)",
+                    backdropFilter: "blur(12px)",
+                    border: "1px solid rgba(196,154,56,0.15)",
+                    boxShadow: "0 4px 20px rgba(0,0,0,0.08), 0 0 0 0 rgba(196,154,56,0)",
+                  }}
                 >
+                  {/* Hover shine sweep */}
+                  <div className="absolute top-0 left-[-100%] w-1/2 h-full bg-gradient-to-r from-transparent via-[#C49A38]/10 to-transparent transform -skew-x-12 group-hover:animate-[shine-sweep_2s_ease-in-out_infinite]" />
                   <div className="flex items-center gap-4 relative z-10">
-                    <div className="w-10 h-10 rounded-full bg-transparent border border-[#C49A38]/20 flex items-center justify-center shrink-0 group-hover:border-[#C49A38] transition-all duration-500">
-                      <MapPin className="w-4 h-4 text-[#888888] group-hover:text-[#C49A38]" strokeWidth={1.5} />
+                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#C49A38]/10 to-[#C49A38]/5 border border-[#C49A38]/20 flex items-center justify-center shrink-0 group-hover:border-[#C49A38]/60 group-hover:bg-[#C49A38]/15 group-hover:shadow-[0_0_15px_rgba(196,154,56,0.2)] transition-all duration-500">
+                      <MapPin className="w-4.5 h-4.5 text-[#C49A38]" strokeWidth={1.5} />
                     </div>
                     <div className="font-sans">
-                      <div className="text-black font-semibold text-xs tracking-wide group-hover:text-[#C49A38] transition-colors">Jalan Damanlela</div>
-                      <div className="text-[#aaaaaa] text-[9px] font-bold tracking-[0.2em] uppercase mt-1 transition-colors">Open in Maps</div>
+                      <div className="text-[#333] font-bold text-sm tracking-wide group-hover:text-[#B8860B] transition-colors duration-300">Jalan Damanlela</div>
+                      <div className="text-[#999] text-[9px] sm:text-[10px] font-bold tracking-[0.2em] uppercase mt-0.5 group-hover:text-[#C49A38] transition-colors duration-300">Open in Maps</div>
                     </div>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-[#aaaaaa] group-hover:text-[#C49A38] group-hover:translate-x-1 transition-all duration-300 relative z-10" />
+                  <div className="w-8 h-8 rounded-full bg-[#C49A38]/10 flex items-center justify-center group-hover:bg-[#C49A38] transition-all duration-500 relative z-10">
+                    <ArrowRight className="w-3.5 h-3.5 text-[#C49A38] group-hover:text-white group-hover:translate-x-0.5 transition-all duration-300" />
+                  </div>
                 </motion.a>
 
                 <motion.a
                   href="#contact"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="flex-1 group relative p-5 sm:p-6 bg-[#C49A38] border border-[#C49A38] rounded-2xl flex items-center justify-center gap-3 transition-all duration-500 overflow-hidden shadow-[0_0_20px_rgba(196,154,56,0.2)] hover:shadow-[0_0_40px_rgba(196,154,56,0.4)]"
+                  whileHover={{ scale: 1.03, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="flex-1 group relative p-5 sm:p-6 rounded-2xl flex items-center justify-center gap-3 transition-all duration-500 overflow-hidden"
+                  style={{
+                    background: "linear-gradient(135deg, #C49A38 0%, #D4AF5C 40%, #C49A38 70%, #B8860B 100%)",
+                    backgroundSize: "200% 100%",
+                    boxShadow: "0 4px 25px rgba(196,154,56,0.35), 0 0 50px rgba(196,154,56,0.1)",
+                  }}
                 >
+                  {/* Animated shine */}
                   <div className="absolute top-0 left-[-100%] w-1/2 h-full bg-gradient-to-r from-transparent via-white/30 to-transparent transform -skew-x-12 group-hover:animate-[shine-sweep_1.5s_ease-in-out_infinite]" />
-                  <Eye className="w-4 h-4 text-black relative z-10" strokeWidth={2} />
-                  <span className="text-black font-sans font-bold text-[11px] uppercase tracking-[0.25em] relative z-10">Enquire</span>
+                  {/* Subtle inner glow */}
+                  <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{ boxShadow: "inset 0 1px 2px rgba(255,255,255,0.3)" }} />
+                  <Send className="w-4 h-4 text-black relative z-10 group-hover:rotate-12 transition-transform duration-300" strokeWidth={2} />
+                  <span className="text-black font-sans font-extrabold text-[11px] sm:text-xs uppercase tracking-[0.25em] relative z-10">Enquire Now</span>
                 </motion.a>
               </div>
             </motion.div>
           </div>
         </div>
 
-        {/* Slide counter */}
-        <div className="relative z-20 mx-auto text-center mt-12 mb-4 bg-black/40 px-6 py-2 rounded-full border border-[#C49A38]/20 backdrop-blur-md inline-flex w-max shadow-lg">
-          <div className="inline-flex items-center gap-3 text-[10px] text-[#999999] font-sans tracking-widest font-semibold uppercase">
-            <span className="text-[#C49A38]">{String(current + 1).padStart(2, "0")}</span>
-            <span className="w-8 h-px bg-[#C49A38]/30" />
-            <span>{String(slides.length).padStart(2, "0")}</span>
-          </div>
-        </div>
       </div>
     </section>
   );
